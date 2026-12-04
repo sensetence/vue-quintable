@@ -457,8 +457,8 @@ describe("localStorage exception handling (lines 1586-1589)", () => {
   });
 });
 
-describe("onRowClick with nested table class (line 3299)", () => {
-  it("onRowClick returns early when target is inside generated-table and not nested", () => {
+describe("onRowClick without a path to the table root", () => {
+  it("ignores a click whose path holds a generated-table but never reaches the table root (a detached target, no composedPath)", () => {
     const w = createTable({
       config: { columns: [{ headline: "A" }, { headline: "B" }] },
     });

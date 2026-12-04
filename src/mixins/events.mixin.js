@@ -182,29 +182,29 @@ export default {
      */
     onRowClick(e, rowIndex) {
       const path = eventPath(e);
-      const inPath = (test) =>
-        path.some((node) => node instanceof HTMLElement && test(node));
-      // This table's own details are the ones between the target and this table's root: a table nested in a
-      // row's details sits inside its parent's details, which are none of its own and say nothing about its rows. A
-      // path that does not reach the root (a detached target) counts whole.
+      // Only the nodes between the target and this table's root say anything about this table's rows: a table
+      // nested in a row's details or cell sits inside its parent's details, link and prevent-toggle wrapper, which
+      // are none of its own and stop the parent's row, not the nested one. A path that does not reach the root (a
+      // detached target) counts whole.
       const at = path.indexOf(this.$el);
       const own = at < 0 ? path : path.slice(0, at);
+      const inOwn = (test) =>
+        own.some((node) => node instanceof HTMLElement && test(node));
       if (
         this._isControlClick(e) ||
         (e.target || {}).type === "checkbox" ||
         // A click in a row's details (the default table or the details slot) is not a click on the row.
-        own.some(
+        inOwn(
           (node) =>
-            node instanceof HTMLElement &&
-            (node.classList.contains("generated-table") ||
-              node.classList.contains("generated-details")),
+            node.classList.contains("generated-table") ||
+            node.classList.contains("generated-details"),
         )
       ) {
         return;
       }
 
-      const isLink = inPath((node) => node.tagName.toLowerCase() === "a");
-      const shouldPrevent = inPath((node) =>
+      const isLink = inOwn((node) => node.tagName.toLowerCase() === "a");
+      const shouldPrevent = inOwn((node) =>
         node.classList.contains("prevent-toggle"),
       );
 

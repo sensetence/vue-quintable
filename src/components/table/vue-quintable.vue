@@ -1703,6 +1703,7 @@ export default {
       type: Boolean,
       default: false,
     },
+    // Deprecated, no effect: a nested table takes its own row clicks without it (onRowClick).
     nested: {
       type: Boolean,
       default: false,

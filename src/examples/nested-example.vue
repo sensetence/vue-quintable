@@ -8,7 +8,6 @@
         <div v-if="cell.type === 'nested'">
           <vue-quintable
             class="ms-4"
-            :nested="true"
             :rows="rowsNested"
             :config="configNested"
           >
