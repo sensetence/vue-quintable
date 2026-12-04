@@ -330,6 +330,115 @@ describe("autoFit", () => {
     w.unmount();
   });
 
+  // jsdom lays nothing out: a table (or the loading skeleton) is as wide as `widthOf` says, from its own markup.
+  function measureTables(widthOf) {
+    const own = Object.getOwnPropertyDescriptor(
+      Element.prototype,
+      "scrollWidth",
+    );
+    Object.defineProperty(Element.prototype, "scrollWidth", {
+      configurable: true,
+      get() {
+        return this.matches(
+          ".quintable--table-container--table, .quintable--skeleton",
+        )
+          ? widthOf(this)
+          : 0;
+      },
+    });
+    return () => Object.defineProperty(Element.prototype, "scrollWidth", own);
+  }
+  // The headlines a table or its skeleton shows, and whether it has the toggle's head cell.
+  function head(el) {
+    const cells = [
+      ...el.querySelectorAll(
+        ":scope > thead > tr > th, :scope > .quintable--skeleton--head > .quintable--skeleton--row > .quintable--skeleton--cell",
+      ),
+    ];
+    const toggle = (c) =>
+      c.classList.contains(
+        "quintable--table-container--table--header-row--placeholder-th",
+      );
+    return {
+      toggle: cells.some(toggle),
+      columns: cells.filter((c) => !toggle(c)).length,
+    };
+  }
+  const fitColumns = [
+    { headline: "Name" },
+    { headline: "Street", breakpoint: "xxl" },
+    { headline: "City", breakpoint: "xl" },
+  ];
+
+  it("fits the loading skeleton as it fits the rows, so the rows start where it did", async () => {
+    // 200px plus 150 per column: in a 400px container only the name fits beside the toggle.
+    const restore = measureTables((el) => 200 + 150 * head(el).columns);
+    const ax = axiosMock();
+    let answer;
+    ax.request.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    const w = createTable({
+      mountFn: "mount",
+      config: {
+        columns: fitColumns,
+        autoFit: true,
+        ajaxUrl: "http://test.local/api",
+        skeletonLoading: true,
+      },
+      propsData: { axios: ax },
+    });
+    await vi.waitFor(() => expect(w.vm.$refs.skeleton).toBeTruthy());
+    w.vm._onBreakpointChange(["all"]);
+    setSize(w.vm.$refs["height-wrapper"], { clientWidth: 400 });
+    w.vm._fitToContainer();
+    for (let i = 0; i < 5; i++) {
+      await nextTick();
+    }
+    expect(w.vm.ajaxLoading).toBe(true);
+    expect(w.vm.hiddenBreakpoints).toEqual(["all", "xxl", "xl"]);
+    const skeleton = head(w.vm.$refs.skeleton);
+    expect(skeleton).toEqual({ toggle: true, columns: 1 });
+
+    answer({
+      data: { rows: [[{ text: "A" }, { text: "B" }, { text: "C" }]], all: 1 },
+    });
+    await vi.waitFor(() => expect(w.vm.ajaxLoading).toBe(false));
+    for (let i = 0; i < 5; i++) {
+      await nextTick();
+    }
+    expect(head(w.vm.$refs.table)).toEqual(skeleton);
+    expect(w.vm.fitScroll).toBe(false);
+    restore();
+    w.unmount();
+  });
+
+  it("folds by the width alone, never by the way there", async () => {
+    // Columns that narrow with their container: unfolded, the table takes 624px in a container under 640, 734 above.
+    let container = 700;
+    const restore = measureTables((el) =>
+      head(el).toggle ? container : container < 640 ? 624 : 734,
+    );
+    const w = createTable({
+      mountFn: "mount",
+      config: { columns: fitColumns, autoFit: true },
+      rows: [[{ text: "A" }, { text: "B" }, { text: "C" }]],
+    });
+    w.vm._onBreakpointChange(["all"]);
+    const levels = [];
+    for (const width of [700, 630, 650, 630, 700, 760]) {
+      container = width;
+      setSize(w.vm.$refs["height-wrapper"], { clientWidth: width });
+      w.vm._fitToContainer();
+      for (let i = 0; i < 5; i++) {
+        await nextTick();
+      }
+      levels.push(w.vm.fitLevel);
+    }
+    // Narrower from 700 to 630 unfolds as growing from 650 to 630 would; 734 fits again only from 734 on.
+    expect(levels).toEqual([1, 0, 1, 0, 1, 0]);
+    restore();
+    w.unmount();
+  });
+
   it("is off by default: the window's list stands", () => {
     const w = createTable({ config: { columns } });
     w.vm._onBreakpointChange(["lg", "xl", "xxl", "all"]);

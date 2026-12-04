@@ -58,8 +58,14 @@ export default {
       }
     },
 
+    // autoFit: the loaded table, or while it loads the skeleton, which has its headlines and column classes: fitted
+    // alike, it shows the toggle and the columns the rows will have instead of the window's list.
+    _fitTable() {
+      return this.$refs.table || this.$refs.skeleton;
+    },
+
     _observeFitTable() {
-      const table = this.$refs.table;
+      const table = this._fitTable();
       if (this._fitObserver && table && table !== this._fitTable) {
         if (this._fitTable) {
           this._fitObserver.unobserve(this._fitTable);
@@ -85,20 +91,22 @@ export default {
 
     /**
      * autoFit: collapses FIT_ORDER one level at a time while the table overflows its container, all in one frame
-     * before the next paint. A container that grew starts again from the window's list. Whatever still overflows
-     * after the last level scrolls inside the container (`quintable-fit-scroll`).
+     * before the next paint. A container of another width starts again from the window's list, narrower too: the
+     * level then depends on the width alone, never on the way there (a table whose columns narrow with their
+     * container can fit unfolded below a width where it folded). Whatever still overflows after the last level
+     * scrolls inside the container (`quintable-fit-scroll`).
      */
     _fitToContainer() {
       const container = this.$refs["height-wrapper"];
-      const table = this.$refs.table;
+      const table = this._fitTable();
       if (!container || !table || !this.windowHiddenBreakpoints) {
         return;
       }
 
       const width = container.clientWidth;
-      const grew = this._fitWidth !== undefined && width > this._fitWidth;
+      const resized = this._fitWidth !== undefined && width !== this._fitWidth;
       this._fitWidth = width;
-      if (grew && this.fitLevel > 0) {
+      if (resized && this.fitLevel > 0) {
         this.fitScroll = false;
         this.fitLevel = 0;
         this._applyFitLevel();

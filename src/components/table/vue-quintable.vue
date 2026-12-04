@@ -1128,6 +1128,7 @@
              `tbody tr` selector must not read its empty rows as data. -->
         <div
           v-if="configFinal.skeletonLoading"
+          ref="skeleton"
           class="table quintable--skeleton"
           role="presentation"
           aria-hidden="true"
