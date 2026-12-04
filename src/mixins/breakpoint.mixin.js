@@ -66,12 +66,14 @@ export default {
 
     _observeFitTable() {
       const table = this._fitTable();
-      if (this._fitObserver && table && table !== this._fitTable) {
-        if (this._fitTable) {
-          this._fitObserver.unobserve(this._fitTable);
+      // The observed element is kept in `_fitObservedTable`: `_fitTable` is the method above, an assignment to that
+      // name made the second call throw "this._fitTable is not a function" (3.2.5).
+      if (this._fitObserver && table && table !== this._fitObservedTable) {
+        if (this._fitObservedTable) {
+          this._fitObserver.unobserve(this._fitObservedTable);
         }
         this._fitObserver.observe(table);
-        this._fitTable = table;
+        this._fitObservedTable = table;
       }
     },
 

@@ -445,6 +445,93 @@ describe("autoFit", () => {
     expect(w.vm.hiddenBreakpoints).toEqual(["lg", "xl", "xxl", "all"]);
     w.unmount();
   });
+
+  describe("observing the fitted table", () => {
+    afterEach(() => vi.unstubAllGlobals());
+
+    // jsdom has no ResizeObserver, so the observing never ran in a test. This one keeps what is observed and, like a
+    // browser's, takes an Element and nothing else (3.2.5: `_observeFitTable` stored the table under the name of the
+    // method `_fitTable`, and its second call threw "this._fitTable is not a function").
+    function stubResizeObserver() {
+      const observed = new Set();
+      const element = (el) => {
+        if (!(el instanceof Element)) {
+          throw new TypeError("parameter 1 is not of type 'Element'.");
+        }
+        return el;
+      };
+      vi.stubGlobal(
+        "ResizeObserver",
+        class {
+          observe(el) {
+            observed.add(element(el));
+          }
+          unobserve(el) {
+            observed.delete(element(el));
+          }
+          disconnect() {
+            observed.clear();
+          }
+        },
+      );
+      return observed;
+    }
+
+    it("observes the table once and again on every call and render, without throwing", async () => {
+      const observed = stubResizeObserver();
+      const w = createTable({
+        mountFn: "mount",
+        config: { columns: fitColumns, autoFit: true },
+        rows: [[{ text: "A" }, { text: "B" }, { text: "C" }]],
+      });
+      const table = w.vm.$refs.table;
+      expect([...observed]).toEqual([w.vm.$refs["height-wrapper"], table]);
+
+      expect(() => {
+        w.vm._observeFitTable();
+        w.vm._observeFitTable();
+      }).not.toThrow();
+      // A render calls it too (updated): twice in a row.
+      w.vm.$forceUpdate();
+      await nextTick();
+      w.vm.$forceUpdate();
+      await nextTick();
+      expect([...observed]).toEqual([w.vm.$refs["height-wrapper"], table]);
+      w.unmount();
+    });
+
+    it("moves the observing from the loading skeleton to the table, and drops the skeleton", async () => {
+      const observed = stubResizeObserver();
+      const ax = axiosMock();
+      let answer;
+      ax.request.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+      const w = createTable({
+        mountFn: "mount",
+        config: {
+          columns: fitColumns,
+          autoFit: true,
+          ajaxUrl: "http://test.local/api",
+          skeletonLoading: true,
+        },
+        propsData: { axios: ax },
+      });
+      await vi.waitFor(() => expect(w.vm.$refs.skeleton).toBeTruthy());
+      await nextTick();
+      const skeleton = w.vm.$refs.skeleton;
+      expect(observed.has(skeleton)).toBe(true);
+
+      answer({
+        data: { rows: [[{ text: "A" }, { text: "B" }, { text: "C" }]], all: 1 },
+      });
+      await vi.waitFor(() => expect(w.vm.ajaxLoading).toBe(false));
+      await nextTick();
+      expect([...observed]).toEqual([
+        w.vm.$refs["height-wrapper"],
+        w.vm.$refs.table,
+      ]);
+      w.unmount();
+    });
+  });
 });
 
 describe("row details", () => {
