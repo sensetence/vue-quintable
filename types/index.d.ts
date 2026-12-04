@@ -249,6 +249,7 @@ export interface QuintableProps {
   updated?: boolean | Date | Record<string, unknown>;
   identifier?: string;
   initialSearchTerm?: string;
+  /** @deprecated No effect: a table nested in another table's slot takes its own row clicks without it. */
   nested?: boolean;
   verbose?: boolean;
   /** @deprecated Ignored, as in 2.x. Use v-model:selected-rows. */

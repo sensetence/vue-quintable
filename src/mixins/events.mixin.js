@@ -184,16 +184,21 @@ export default {
       const path = eventPath(e);
       const inPath = (test) =>
         path.some((node) => node instanceof HTMLElement && test(node));
+      // This table's own details are the ones between the target and this table's root: a table nested in a
+      // row's details sits inside its parent's details, which are none of its own and say nothing about its rows. A
+      // path that does not reach the root (a detached target) counts whole.
+      const at = path.indexOf(this.$el);
+      const own = at < 0 ? path : path.slice(0, at);
       if (
         this._isControlClick(e) ||
         (e.target || {}).type === "checkbox" ||
         // A click in a row's details (the default table or the details slot) is not a click on the row.
-        (inPath(
+        own.some(
           (node) =>
-            node.classList.contains("generated-table") ||
-            node.classList.contains("generated-details"),
-        ) &&
-          !this.nested)
+            node instanceof HTMLElement &&
+            (node.classList.contains("generated-table") ||
+              node.classList.contains("generated-details")),
+        )
       ) {
         return;
       }

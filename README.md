@@ -178,7 +178,7 @@ More examples live in [`src/examples`](src/examples) and can be started with `ya
 | `updated`             | Boolean \| Date \| Object | `false` | Change the value to reload the current page via AJAX, e.g. `new Date()`. |
 | `identifier`          | String                  | `null`  | Unique table id. Required for `config.storeState` (local storage key) and shown in verbose logs. |
 | `initial-search-term` | String                  | `null`  | Initial search query if `config.search` is enabled. |
-| `nested`              | Boolean                 | `false` | Set to `true` for a table nested inside another table's slot, so its row clicks work. |
+| `nested`              | Boolean                 | `false` | Deprecated, no effect: a table nested inside another table's slot takes its own row clicks without it. |
 | `verbose`             | Boolean                 | `false` | Logs debug information to the browser console. |
 
 ## Configuration
@@ -882,7 +882,7 @@ table.value?.setSearchQuery("Ada");
 - A row and its details hover together, in one tint; a table nested in the details sits on it, so its hovered row is one step darker. The active row (`enableRowTabIndex`) and its details get `activeClass`; with the default `activeClass` also `row-active` / `parent-row-active`, which show an accent with a leading edge. With the default classes the colours come from Bootstrap's theme (dark mode included) and can be changed with the CSS variables `--quintable-row-hover-bg`, `--quintable-row-active-bg` and `--quintable-row-active-edge` (set them on `.quintable` or any ancestor).
 - "Select all" selects only the rows in its scope (the visible page, or with `selectAllRows` all pages) that pass search and filters; every other row is deselected, as in 2.x.
 - `v-model:selected-rows` replaces Vue 2's `v-model`; plain `v-model` is not supported. Left from 2.x: the `input` event still carries the selected rows like `update:selected-rows` (deprecated), and the `value` prop is ignored, as it was in 2.x.
-- Set `:nested="true"` on tables inside another table's slot.
+- A click in a row's own details (or its sticky cell) never toggles or clicks that row, in a nested table as in any other; a click on a nested table's row cell does, and the parent's details around it are none of the nested table's. The `nested` prop is not needed any more.
 - `html` cells and HTML returned by cell formatters are rendered unescaped. Never pass unsanitized user input.
 
 ## Development

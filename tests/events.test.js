@@ -382,3 +382,85 @@ describe("clicks inside a cell's shadow DOM", () => {
     });
   }
 });
+
+describe("clicks in a table nested in a row's details", () => {
+  // Every table has one open row with a folded column B; the deepest one shows a `.leaf` in its details. A table
+  // component made by a slot is out of reach of findAllComponents, so rows and calls are read from the DOM and the
+  // listeners instead.
+  const level = (depth, nested, calls) => ({
+    config: {
+      columns: [{ headline: "A" }, { headline: "B", breakpoint: "all" }],
+      expandedAll: true,
+    },
+    rows: [[{ text: `a${depth}` }, { text: `b${depth}` }]],
+    nested,
+    "onCollapse:row": () => calls[depth].collapse++,
+    "onClick:row": () => calls[depth].click++,
+  });
+  const slots = (depth, deepest, nested, calls) => ({
+    "generated-cell-content": () =>
+      depth < deepest
+        ? h(
+            VueQuintable,
+            level(depth + 1, nested, calls),
+            slots(depth + 1, deepest, nested, calls),
+          )
+        : h("span", { class: "leaf" }, "leaf"),
+  });
+  const mountTables = async (deepest, nested) => {
+    const calls = Array.from({ length: deepest + 1 }, () => ({
+      collapse: 0,
+      click: 0,
+    }));
+    const w = mount(VueQuintable, {
+      props: level(0, false, calls),
+      slots: slots(0, deepest, nested, calls),
+    });
+    await nextTick();
+    const roots = w.findAll(".quintable");
+    expect(roots).toHaveLength(deepest + 1);
+    return { w, calls, roots };
+  };
+  const open = (root) =>
+    root.find("tr.vue-quintable-row").classes("row-expanded");
+  const cellOf = (root) =>
+    root.find("tr.vue-quintable-row td.vue-quintable-cell");
+
+  for (const nested of [false, true]) {
+    it(`a click in its own details folds no row and is no row click (nested: ${nested})`, async () => {
+      const { w, calls, roots } = await mountTables(1, nested);
+      await roots[1].find(".leaf").trigger("click");
+      expect(roots.map(open)).toEqual([true, true]);
+      expect(calls).toEqual([
+        { collapse: 0, click: 0 },
+        { collapse: 0, click: 0 },
+      ]);
+      w.unmount();
+    });
+
+    it(`a click on its row cell folds that row and leaves the parent's alone (nested: ${nested})`, async () => {
+      const { w, calls, roots } = await mountTables(1, nested);
+      await cellOf(roots[1]).trigger("click");
+      expect(roots.map(open)).toEqual([true, false]);
+      expect(calls).toEqual([
+        { collapse: 0, click: 0 },
+        { collapse: 1, click: 1 },
+      ]);
+      w.unmount();
+    });
+
+    it(`a click in a table nested in a nested one leaves the middle row alone (nested: ${nested})`, async () => {
+      const { w, calls, roots } = await mountTables(2, nested);
+      await roots[2].find(".leaf").trigger("click");
+      expect(roots.map(open)).toEqual([true, true, true]);
+      await cellOf(roots[2]).trigger("click");
+      expect(roots.map(open)).toEqual([true, true, false]);
+      expect(calls).toEqual([
+        { collapse: 0, click: 0 },
+        { collapse: 0, click: 0 },
+        { collapse: 1, click: 1 },
+      ]);
+      w.unmount();
+    });
+  }
+});
