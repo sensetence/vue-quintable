@@ -3753,8 +3753,13 @@ const Eo = {
       ];
       He(this.hiddenBreakpoints, e) || (this.hiddenBreakpoints = e);
     },
+    // autoFit: the loaded table, or while it loads the skeleton, which has its headlines and column classes: fitted
+    // alike, it shows the toggle and the columns the rows will have instead of the window's list.
+    _fitTable() {
+      return this.$refs.table || this.$refs.skeleton;
+    },
     _observeFitTable() {
-      const e = this.$refs.table;
+      const e = this._fitTable();
       this._fitObserver && e && e !== this._fitTable && (this._fitTable && this._fitObserver.unobserve(this._fitTable), this._fitObserver.observe(e), this._fitTable = e);
     },
     _scheduleFit() {
@@ -3768,14 +3773,16 @@ const Eo = {
     },
     /**
      * autoFit: collapses FIT_ORDER one level at a time while the table overflows its container, all in one frame
-     * before the next paint. A container that grew starts again from the window's list. Whatever still overflows
-     * after the last level scrolls inside the container (`quintable-fit-scroll`).
+     * before the next paint. A container of another width starts again from the window's list, narrower too: the
+     * level then depends on the width alone, never on the way there (a table whose columns narrow with their
+     * container can fit unfolded below a width where it folded). Whatever still overflows after the last level
+     * scrolls inside the container (`quintable-fit-scroll`).
      */
     _fitToContainer() {
-      const e = this.$refs["height-wrapper"], t = this.$refs.table;
+      const e = this.$refs["height-wrapper"], t = this._fitTable();
       if (!e || !t || !this.windowHiddenBreakpoints)
         return;
-      const s = e.clientWidth, n = this._fitWidth !== void 0 && s > this._fitWidth;
+      const s = e.clientWidth, n = this._fitWidth !== void 0 && s !== this._fitWidth;
       if (this._fitWidth = s, n && this.fitLevel > 0) {
         this.fitScroll = !1, this.fitLevel = 0, this._applyFitLevel(), this.$nextTick(this._fitToContainer);
         return;
@@ -5307,6 +5314,7 @@ const Vo = ["generated", "sticky"].map((e) => ({
   class: "slot-loading slot quintable--loading"
 }, cl = {
   key: 0,
+  ref: "skeleton",
   class: "table quintable--skeleton",
   role: "presentation",
   "aria-hidden": "true"
@@ -6237,7 +6245,7 @@ function Bl(e, t, s, n, i, o) {
               e.configFinal.select && e.configFinal.selectPosition === "post" ? (d(), h("div", Cl)) : S("", !0)
             ]))), 128))
           ])
-        ])) : (d(), h("div", {
+        ], 512)) : (d(), h("div", {
           key: 1,
           class: "loader-wrapper quintable--loading--loader-wrapper",
           style: $("height:" + i.loaderHeight + "px;")
@@ -6450,7 +6458,7 @@ function Bl(e, t, s, n, i, o) {
     ])
   ], 4);
 }
-const Vl = /* @__PURE__ */ ht(Do, [["render", Bl], ["__scopeId", "data-v-5f34bf3d"]]), fa = (e, t = {}) => {
+const Vl = /* @__PURE__ */ ht(Do, [["render", Bl], ["__scopeId", "data-v-8fd20409"]]), fa = (e, t = {}) => {
   e.component("VueQuintable", Vl), mn(e), Cn(e), gn(e), t.defaults && e.provide("vueQuintableDefaults", t.defaults), t.axios && (e.config.globalProperties.$globalVueQuintableaxios = t.axios);
 };
 export {
