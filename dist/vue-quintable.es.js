@@ -34,10 +34,10 @@ var te = (e, t, s) => new Promise((n, i) => {
 }, Je = (e, t, s) => {
   var n = (r, l, u, c) => {
     try {
-      var g = s[r](l), a = (l = g.value) instanceof se, p = g.done;
-      Promise.resolve(a ? l[0] : l).then((f) => a ? n(r === "return" ? r : "next", l[1] ? { done: f.done, value: f.value } : f, u, c) : u({ value: f, done: p })).catch((f) => n("throw", f, u, c));
-    } catch (f) {
-      c(f);
+      var h = s[r](l), a = (l = h.value) instanceof se, g = h.done;
+      Promise.resolve(a ? l[0] : l).then((p) => a ? n(r === "return" ? r : "next", l[1] ? { done: p.done, value: p.value } : p, u, c) : u({ value: p, done: g })).catch((p) => n("throw", p, u, c));
+    } catch (p) {
+      c(p);
     }
   }, i = (r) => o[r] = (l) => new Promise((u, c) => n(r, l, u, c)), o = {};
   return s = s.apply(e, t), o[ue("asyncIterator")] = () => o, i("next"), i("throw"), i("return"), o;
@@ -63,7 +63,7 @@ import Ns from "floating-vue";
 import { library as Ms } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon as Us } from "@fortawesome/vue-fontawesome";
 import { faAngleLeft as Bs, faAngleRight as Vs, faAnglesLeft as Hs, faAnglesRight as Ds, faArrowDownWideShort as $s, faArrowUpShortWide as Is, faCaretDown as zs, faCaretUp as xs, faCheck as Ws, faChevronDown as Ks, faChevronUp as Qs, faCircleInfo as Gs, faCircleNotch as Js, faDownLong as Xs, faExpand as Zs, faEye as Ys, faEyeSlash as en, faMinus as tn, faPlus as sn, faSquare as nn, faUpDownLeftRight as on, faUpLong as rn, faXmark as ln } from "@fortawesome/free-solid-svg-icons";
-import { createElementBlock as h, openBlock as d, normalizeClass as k, createElementVNode as F, createCommentVNode as S, renderSlot as R, toRaw as Z, shallowReactive as an, resolveComponent as Oe, resolveDirective as cn, normalizeStyle as $, toDisplayString as _, Fragment as C, renderList as q, withDirectives as J, vModelText as un, createBlock as E, withCtx as ne, vModelCheckbox as _e, mergeProps as H, withModifiers as X, createVNode as N, resolveDynamicComponent as Ee, createTextVNode as ie, getCurrentInstance as dn, computed as _t, h as hn } from "vue";
+import { createElementBlock as f, openBlock as d, normalizeClass as k, createElementVNode as F, createCommentVNode as S, renderSlot as R, toRaw as Z, shallowReactive as an, resolveComponent as Oe, resolveDirective as cn, normalizeStyle as $, toDisplayString as _, Fragment as C, renderList as q, withDirectives as J, vModelText as un, createBlock as E, withCtx as ne, vModelCheckbox as _e, mergeProps as H, withModifiers as X, createVNode as N, resolveDynamicComponent as Ee, createTextVNode as ie, getCurrentInstance as dn, computed as _t, h as hn } from "vue";
 import fn from "vue-select";
 import pn from "fuzzy.js";
 function gn(e) {
@@ -305,7 +305,7 @@ const ht = (e, t) => {
   }
 }, wn = ["name", "value", "checked", "disabled", "required", "aria-label"];
 function yn(e, t, s, n, i, o) {
-  return d(), h("div", {
+  return d(), f("div", {
     class: k(o.classes)
   }, [
     F("input", {
@@ -327,21 +327,21 @@ function yn(e, t, s, n, i, o) {
         R(e.$slots, "default", {}, void 0, !0)
       ])
     ], 2),
-    o._toggle ? (d(), h("div", {
+    o._toggle ? (d(), f("div", {
       key: 0,
       class: k(o.offClasses)
     }, [
       R(e.$slots, "off-extra", {}, void 0, !0),
       R(e.$slots, "off-label", {}, void 0, !0)
     ], 2)) : S("", !0),
-    o._hover ? (d(), h("div", {
+    o._hover ? (d(), f("div", {
       key: 1,
       class: k(o.hoverClasses)
     }, [
       R(e.$slots, "hover-extra", {}, void 0, !0),
       R(e.$slots, "hover-label", {}, void 0, !0)
     ], 2)) : S("", !0),
-    o._indeterminate ? (d(), h("div", {
+    o._indeterminate ? (d(), f("div", {
       key: 2,
       class: k(o.indeterminateClasses)
     }, [
@@ -475,7 +475,7 @@ const Sn = /* @__PURE__ */ ht(bn, [["render", yn], ["__scopeId", "data-v-00fc399
   }
 }, Fn = ["name", "value", "checked", "disabled", "required"];
 function Rn(e, t, s, n, i, o) {
-  return d(), h("div", {
+  return d(), f("div", {
     class: k(o.classes)
   }, [
     F("input", {
@@ -496,14 +496,14 @@ function Rn(e, t, s, n, i, o) {
         R(e.$slots, "default")
       ])
     ], 2),
-    o._toggle ? (d(), h("div", {
+    o._toggle ? (d(), f("div", {
       key: 0,
       class: k(o.offClasses)
     }, [
       R(e.$slots, "off-extra"),
       R(e.$slots, "off-label")
     ], 2)) : S("", !0),
-    o._hover ? (d(), h("div", {
+    o._hover ? (d(), f("div", {
       key: 1,
       class: k(o.hoverClasses)
     }, [
@@ -1252,7 +1252,7 @@ function xe(e, t, s) {
       return !m.isUndefined(y[b]);
     }
   );
-  const n = s.metaTokens, i = s.visitor || g, o = s.dots, r = s.indexes, u = (s.Blob || typeof Blob != "undefined" && Blob) && m.isSpecCompliantForm(t);
+  const n = s.metaTokens, i = s.visitor || h, o = s.dots, r = s.indexes, u = (s.Blob || typeof Blob != "undefined" && Blob) && m.isSpecCompliantForm(t);
   if (!m.isFunction(i))
     throw new TypeError("visitor must be a function");
   function c(w) {
@@ -1265,7 +1265,7 @@ function xe(e, t, s) {
       throw new v("Blob is not supported. Use a Buffer instead.");
     return m.isArrayBuffer(w) || m.isTypedArray(w) ? u && typeof Blob == "function" ? new Blob([w]) : Buffer.from(w) : w;
   }
-  function g(w, b, y) {
+  function h(w, b, y) {
     let P = w;
     if (m.isReactNative(t) && m.isReactNativeBlob(w))
       return t.append(tt(y, b, o), c(w)), !1;
@@ -1283,23 +1283,23 @@ function xe(e, t, s) {
     }
     return ct(w) ? !0 : (t.append(tt(y, b, o), c(w)), !1);
   }
-  const a = [], p = Object.assign(Ei, {
-    defaultVisitor: g,
+  const a = [], g = Object.assign(Ei, {
+    defaultVisitor: h,
     convertValue: c,
     isVisitable: ct
   });
-  function f(w, b) {
+  function p(w, b) {
     if (!m.isUndefined(w)) {
       if (a.indexOf(w) !== -1)
         throw Error("Circular reference detected in " + b.join("."));
       a.push(w), m.forEach(w, function(P, j) {
-        (!(m.isUndefined(P) || P === null) && i.call(t, P, m.isString(j) ? j.trim() : j, b, p)) === !0 && f(P, b ? b.concat(j) : [j]);
+        (!(m.isUndefined(P) || P === null) && i.call(t, P, m.isString(j) ? j.trim() : j, b, g)) === !0 && p(P, b ? b.concat(j) : [j]);
       }), a.pop();
     }
   }
   if (!m.isObject(e))
     throw new TypeError("data must be an object");
-  return f(e), t;
+  return p(e), t;
 }
 function Ut(e) {
   const t = {
@@ -1611,23 +1611,23 @@ let V = class {
   set(t, s, n) {
     const i = this;
     function o(l, u, c) {
-      const g = ge(u);
-      if (!g)
+      const h = ge(u);
+      if (!h)
         throw new Error("header name must be a non-empty string");
-      const a = m.findKey(i, g);
+      const a = m.findKey(i, h);
       (!a || i[a] === void 0 || c === !0 || c === void 0 && i[a] !== !1) && (i[a || u] = Me(l));
     }
-    const r = (l, u) => m.forEach(l, (c, g) => o(c, g, u));
+    const r = (l, u) => m.forEach(l, (c, h) => o(c, h, u));
     if (m.isPlainObject(t) || t instanceof this.constructor)
       r(t, s);
     else if (m.isString(t) && (t = t.trim()) && !Wi(t))
       r(zi(t), s);
     else if (m.isObject(t) && m.isIterable(t)) {
       let l = {}, u, c;
-      for (const g of t) {
-        if (!m.isArray(g))
+      for (const h of t) {
+        if (!m.isArray(h))
           throw TypeError("Object iterator must return a key-value pair");
-        l[c = g[0]] = (u = l[c]) ? m.isArray(u) ? [...u, g[1]] : [u, g[1]] : g[1];
+        l[c = h[0]] = (u = l[c]) ? m.isArray(u) ? [...u, h[1]] : [u, h[1]] : h[1];
       }
       r(l, s);
     } else
@@ -1793,25 +1793,25 @@ function Ji(e, t) {
   const s = new Array(e), n = new Array(e);
   let i = 0, o = 0, r;
   return t = t !== void 0 ? t : 1e3, function(u) {
-    const c = Date.now(), g = n[o];
+    const c = Date.now(), h = n[o];
     r || (r = c), s[i] = u, n[i] = c;
-    let a = o, p = 0;
+    let a = o, g = 0;
     for (; a !== i; )
-      p += s[a++], a = a % e;
+      g += s[a++], a = a % e;
     if (i = (i + 1) % e, i === o && (o = (o + 1) % e), c - r < t)
       return;
-    const f = g && c - g;
-    return f ? Math.round(p * 1e3 / f) : void 0;
+    const p = h && c - h;
+    return p ? Math.round(g * 1e3 / p) : void 0;
   };
 }
 function Xi(e, t) {
   let s = 0, n = 1e3 / t, i, o;
-  const r = (c, g = Date.now()) => {
-    s = g, i = null, o && (clearTimeout(o), o = null), e(...c);
+  const r = (c, h = Date.now()) => {
+    s = h, i = null, o && (clearTimeout(o), o = null), e(...c);
   };
   return [(...c) => {
-    const g = Date.now(), a = g - s;
-    a >= n ? r(c, g) : (i = c, o || (o = setTimeout(() => {
+    const h = Date.now(), a = h - s;
+    a >= n ? r(c, h) : (i = c, o || (o = setTimeout(() => {
       o = null, r(i);
     }, n - a)));
   }, () => i && r(i)];
@@ -1820,7 +1820,7 @@ const De = (e, t, s = 3) => {
   let n = 0;
   const i = Ji(50, 250);
   return Xi((o) => {
-    const r = o.loaded, l = o.lengthComputable ? o.total : void 0, u = r - n, c = i(u), g = r <= l;
+    const r = o.loaded, l = o.lengthComputable ? o.total : void 0, u = r - n, c = i(u), h = r <= l;
     n = r;
     const a = {
       loaded: r,
@@ -1828,7 +1828,7 @@ const De = (e, t, s = 3) => {
       progress: l ? r / l : void 0,
       bytes: u,
       rate: c || void 0,
-      estimated: c && l && g ? (l - r) / c : void 0,
+      estimated: c && l && h ? (l - r) / c : void 0,
       event: o,
       lengthComputable: l != null,
       [t ? "download" : "upload"]: !0
@@ -1891,28 +1891,28 @@ const $t = (e) => e instanceof V ? O({}, e) : e;
 function ae(e, t) {
   t = t || {};
   const s = {};
-  function n(c, g, a, p) {
-    return m.isPlainObject(c) && m.isPlainObject(g) ? m.merge.call({ caseless: p }, c, g) : m.isPlainObject(g) ? m.merge({}, g) : m.isArray(g) ? g.slice() : g;
+  function n(c, h, a, g) {
+    return m.isPlainObject(c) && m.isPlainObject(h) ? m.merge.call({ caseless: g }, c, h) : m.isPlainObject(h) ? m.merge({}, h) : m.isArray(h) ? h.slice() : h;
   }
-  function i(c, g, a, p) {
-    if (m.isUndefined(g)) {
+  function i(c, h, a, g) {
+    if (m.isUndefined(h)) {
       if (!m.isUndefined(c))
-        return n(void 0, c, a, p);
-    } else return n(c, g, a, p);
+        return n(void 0, c, a, g);
+    } else return n(c, h, a, g);
   }
-  function o(c, g) {
-    if (!m.isUndefined(g))
-      return n(void 0, g);
+  function o(c, h) {
+    if (!m.isUndefined(h))
+      return n(void 0, h);
   }
-  function r(c, g) {
-    if (m.isUndefined(g)) {
+  function r(c, h) {
+    if (m.isUndefined(h)) {
       if (!m.isUndefined(c))
         return n(void 0, c);
-    } else return n(void 0, g);
+    } else return n(void 0, h);
   }
-  function l(c, g, a) {
+  function l(c, h, a) {
     if (a in t)
-      return n(c, g);
+      return n(c, h);
     if (a in e)
       return n(void 0, c);
   }
@@ -1945,12 +1945,12 @@ function ae(e, t) {
     socketPath: r,
     responseEncoding: r,
     validateStatus: l,
-    headers: (c, g, a) => i($t(c), $t(g), a, !0)
+    headers: (c, h, a) => i($t(c), $t(h), a, !0)
   };
-  return m.forEach(Object.keys(O(O({}, e), t)), function(g) {
-    if (g === "__proto__" || g === "constructor" || g === "prototype") return;
-    const a = m.hasOwnProp(u, g) ? u[g] : i, p = a(e[g], t[g], g);
-    m.isUndefined(p) && a !== l || (s[g] = p);
+  return m.forEach(Object.keys(O(O({}, e), t)), function(h) {
+    if (h === "__proto__" || h === "constructor" || h === "prototype") return;
+    const a = m.hasOwnProp(u, h) ? u[h] : i, g = a(e[h], t[h], h);
+    m.isUndefined(g) && a !== l || (s[h] = g);
   }), s;
 }
 const Fs = (e) => {
@@ -1970,8 +1970,8 @@ const Fs = (e) => {
       r.setContentType(void 0);
     else if (m.isFunction(s.getHeaders)) {
       const u = s.getHeaders(), c = ["content-type", "content-length"];
-      Object.entries(u).forEach(([g, a]) => {
-        c.includes(g.toLowerCase()) && r.set(g, a);
+      Object.entries(u).forEach(([h, a]) => {
+        c.includes(h.toLowerCase()) && r.set(h, a);
       });
     }
   }
@@ -1985,9 +1985,9 @@ const Fs = (e) => {
     const i = Fs(e);
     let o = i.data;
     const r = V.from(i.headers).normalize();
-    let { responseType: l, onUploadProgress: u, onDownloadProgress: c } = i, g, a, p, f, w;
+    let { responseType: l, onUploadProgress: u, onDownloadProgress: c } = i, h, a, g, p, w;
     function b() {
-      f && f(), w && w(), i.cancelToken && i.cancelToken.unsubscribe(g), i.signal && i.signal.removeEventListener("abort", g);
+      p && p(), w && w(), i.cancelToken && i.cancelToken.unsubscribe(h), i.signal && i.signal.removeEventListener("abort", h);
     }
     let y = new XMLHttpRequest();
     y.open(i.method.toUpperCase(), i.url, !0), y.timeout = i.timeout;
@@ -2034,9 +2034,9 @@ const Fs = (e) => {
       ), y = null;
     }, o === void 0 && r.setContentType(null), "setRequestHeader" in y && m.forEach(r.toJSON(), function(M, z) {
       y.setRequestHeader(z, M);
-    }), m.isUndefined(i.withCredentials) || (y.withCredentials = !!i.withCredentials), l && l !== "json" && (y.responseType = i.responseType), c && ([p, w] = De(c, !0), y.addEventListener("progress", p)), u && y.upload && ([a, f] = De(u), y.upload.addEventListener("progress", a), y.upload.addEventListener("loadend", f)), (i.cancelToken || i.signal) && (g = (A) => {
+    }), m.isUndefined(i.withCredentials) || (y.withCredentials = !!i.withCredentials), l && l !== "json" && (y.responseType = i.responseType), c && ([g, w] = De(c, !0), y.addEventListener("progress", g)), u && y.upload && ([a, p] = De(u), y.upload.addEventListener("progress", a), y.upload.addEventListener("loadend", p)), (i.cancelToken || i.signal) && (h = (A) => {
       y && (n(!A || A.type ? new Fe(null, e, y) : A), y.abort(), y = null);
-    }, i.cancelToken && i.cancelToken.subscribe(g), i.signal && (i.signal.aborted ? g() : i.signal.addEventListener("abort", g)));
+    }, i.cancelToken && i.cancelToken.subscribe(h), i.signal && (i.signal.aborted ? h() : i.signal.addEventListener("abort", h)));
     const j = Gi(i.url);
     if (j && L.protocols.indexOf(j) === -1) {
       n(
@@ -2057,9 +2057,9 @@ const Fs = (e) => {
     const o = function(c) {
       if (!i) {
         i = !0, l();
-        const g = c instanceof Error ? c : this.reason;
+        const h = c instanceof Error ? c : this.reason;
         n.abort(
-          g instanceof v ? g : new Fe(g instanceof Error ? g.message : g)
+          h instanceof v ? h : new Fe(h instanceof Error ? h.message : h)
         );
       }
     };
@@ -2130,19 +2130,19 @@ const Fs = (e) => {
       pull(c) {
         return te(this, null, function* () {
           try {
-            const { done: g, value: a } = yield i.next();
-            if (g) {
+            const { done: h, value: a } = yield i.next();
+            if (h) {
               l(), c.close();
               return;
             }
-            let p = a.byteLength;
+            let g = a.byteLength;
             if (s) {
-              let f = o += p;
-              s(f);
+              let p = o += g;
+              s(p);
             }
             c.enqueue(new Uint8Array(a));
-          } catch (g) {
-            throw l(g), g;
+          } catch (h) {
+            throw l(h), h;
           }
         });
       },
@@ -2186,8 +2186,8 @@ const Fs = (e) => {
       }
     }).headers.has("Content-Type");
     return w && !b;
-  }), g = r && l && Kt(() => m.isReadableStream(new n("").body)), a = {
-    stream: g && ((w) => w.body)
+  }), h = r && l && Kt(() => m.isReadableStream(new n("").body)), a = {
+    stream: h && ((w) => w.body)
   };
   i && ["text", "arrayBuffer", "blob", "formData", "stream"].forEach((w) => {
     !a[w] && (a[w] = (b, y) => {
@@ -2201,7 +2201,7 @@ const Fs = (e) => {
       );
     });
   });
-  const p = (w) => te(null, null, function* () {
+  const g = (w) => te(null, null, function* () {
     if (w == null)
       return 0;
     if (m.isBlob(w))
@@ -2215,9 +2215,9 @@ const Fs = (e) => {
       return w.byteLength;
     if (m.isURLSearchParams(w) && (w = w + ""), m.isString(w))
       return (yield u(w)).byteLength;
-  }), f = (w, b) => te(null, null, function* () {
+  }), p = (w, b) => te(null, null, function* () {
     const y = m.toFiniteNumber(w.getContentLength());
-    return y == null ? p(b) : y;
+    return y == null ? g(b) : y;
   });
   return (w) => te(null, null, function* () {
     let {
@@ -2244,7 +2244,7 @@ const Fs = (e) => {
     });
     let Ft;
     try {
-      if (Y && c && y !== "get" && y !== "head" && (Ft = yield f(Ke, P)) !== 0) {
+      if (Y && c && y !== "get" && y !== "head" && (Ft = yield p(Ke, P)) !== 0) {
         let Q = new s(b, {
           method: "POST",
           body: P,
@@ -2269,8 +2269,8 @@ const Fs = (e) => {
       });
       pe = o && new s(b, Rt);
       let K = yield o ? kt(pe, St) : kt(b, Rt);
-      const vt = g && (D === "stream" || D === "response");
-      if (g && (z || vt && ee)) {
+      const vt = h && (D === "stream" || D === "response");
+      if (h && (z || vt && ee)) {
         const Q = {};
         ["status", "statusText", "headers"].forEach((Ct) => {
           Q[Ct] = K[Ct];
@@ -2319,9 +2319,9 @@ const Fs = (e) => {
 }, uo = /* @__PURE__ */ new Map(), Rs = (e) => {
   let t = e && e.env || {};
   const { fetch: s, Request: n, Response: i } = t, o = [n, i, s];
-  let r = o.length, l = r, u, c, g = uo;
+  let r = o.length, l = r, u, c, h = uo;
   for (; l--; )
-    u = o[l], c = g.get(u), c === void 0 && g.set(u, c = l ? /* @__PURE__ */ new Map() : co(t)), g = c;
+    u = o[l], c = h.get(u), c === void 0 && h.set(u, c = l ? /* @__PURE__ */ new Map() : co(t)), h = c;
   return c;
 };
 Rs();
@@ -2532,32 +2532,32 @@ let le = class {
     this.interceptors.response.forEach(function(b) {
       c.push(b.fulfilled, b.rejected);
     });
-    let g, a = 0, p;
+    let h, a = 0, g;
     if (!u) {
       const w = [Gt.bind(this), void 0];
-      for (w.unshift(...l), w.push(...c), p = w.length, g = Promise.resolve(s); a < p; )
-        g = g.then(w[a++], w[a++]);
-      return g;
+      for (w.unshift(...l), w.push(...c), g = w.length, h = Promise.resolve(s); a < g; )
+        h = h.then(w[a++], w[a++]);
+      return h;
     }
-    p = l.length;
-    let f = s;
-    for (; a < p; ) {
+    g = l.length;
+    let p = s;
+    for (; a < g; ) {
       const w = l[a++], b = l[a++];
       try {
-        f = w(f);
+        p = w(p);
       } catch (y) {
         b.call(this, y);
         break;
       }
     }
     try {
-      g = Gt.call(this, f);
+      h = Gt.call(this, p);
     } catch (w) {
       return Promise.reject(w);
     }
-    for (a = 0, p = c.length; a < p; )
-      g = g.then(c[a++], c[a++]);
-    return g;
+    for (a = 0, g = c.length; a < g; )
+      h = h.then(c[a++], c[a++]);
+    return h;
   }
   getUri(t) {
     t = ae(this.defaults, t);
@@ -2832,8 +2832,8 @@ function So(e, t, s) {
     values: [],
     known: []
   })), i = (r, l) => (r.known[l] || (r.values[l] = yo(r.cells[t[l].index], s), r.known[l] = !0), r.values[l]), o = (r, l, u) => {
-    const c = i(r, u), g = i(l, u), a = !t[u + 1];
-    return t[u].asc ? c > g ? 1 : c < g ? -1 : a ? 1 : o(r, l, u + 1) : c < g ? 1 : c > g || a ? -1 : o(r, l, u + 1);
+    const c = i(r, u), h = i(l, u), a = !t[u + 1];
+    return t[u].asc ? c > h ? 1 : c < h ? -1 : a ? 1 : o(r, l, u + 1) : c < h ? 1 : c > h || a ? -1 : o(r, l, u + 1);
   };
   return n.sort((r, l) => o(r, l, 0)), n.forEach((r, l) => e[l] = r.row), e;
 }
@@ -2944,36 +2944,36 @@ const ko = {
       let i = [], o = null, r = {};
       if (t) {
         if (o = new Set(this.visibleRowIndexes), !o.size) {
-          const f = s || this.rowsFinal.length;
-          for (let w = 0; w < f; w++)
+          const p = s || this.rowsFinal.length;
+          for (let w = 0; w < p; w++)
             o.add(w);
         }
-        let p = 0;
-        for (let f = 0; f < n.length; f++)
-          be(n[f], "index", f), o.has(f) && (p < s && i.push(n[f]), p++);
+        let g = 0;
+        for (let p = 0; p < n.length; p++)
+          be(n[p], "index", p), o.has(p) && (g < s && i.push(n[p]), g++);
         if (Object.keys(this.sortedIndexes).length)
           r = O({}, this.sortedIndexes);
         else
-          for (let f = 0; f < n.length; f++)
-            r[f.toString()] = f;
+          for (let p = 0; p < n.length; p++)
+            r[p.toString()] = p;
       } else {
         i = n;
-        for (let p = 0; p < i.length; p++)
-          be(i[p], "index", p);
+        for (let g = 0; g < i.length; g++)
+          be(i[g], "index", g);
       }
       const l = [];
-      for (const p in this.currentSortIndexes) {
-        const f = this.currentSortIndexes[p];
-        f.index = p, l.push(f);
+      for (const g in this.currentSortIndexes) {
+        const p = this.currentSortIndexes[g];
+        p.index = g, l.push(p);
       }
-      l.sort((p, f) => p.order - f.order), So(i, l, this.currentSortIndexes);
+      l.sort((g, p) => g.order - p.order), So(i, l, this.currentSortIndexes);
       let u = 0, c = 0;
-      const g = /* @__PURE__ */ new Map();
-      for (let p = 0; p < n.length; p++) {
-        let f;
-        t && o.has(p) ? (f = u < s ? i[c++] : n[r[p.toString()]], u++) : t ? f = n[r[p.toString()]] : f = i[p], g.set(p.toString(), parseInt(f.index));
+      const h = /* @__PURE__ */ new Map();
+      for (let g = 0; g < n.length; g++) {
+        let p;
+        t && o.has(g) ? (p = u < s ? i[c++] : n[r[g.toString()]], u++) : t ? p = n[r[g.toString()]] : p = i[g], h.set(g.toString(), parseInt(p.index));
       }
-      const a = lt(this.sortedIndexes, g);
+      const a = lt(this.sortedIndexes, h);
       a && (this.sortedIndexes = a), !t && !e && (this.currentPage = 1), !this.configFinal.selectAllRows && !t && !e && !this.configFinal.keepSelect && this.resetSelect("sort method"), this.recomputeEssentials();
     }
   }
@@ -3036,34 +3036,34 @@ const ko = {
       let o, r, l = null;
       for (let u = 0; u < e.length; u++) {
         const c = e[u];
-        let g = !1;
+        let h = !1;
         if (o === void 0 && (o = s && n().length >= this.configFinal.searchLength), o && !r) {
-          const a = (n() + "").toLowerCase(), p = this.configFinal.useFuzzySearch;
-          r = (f) => {
-            const w = (f + "").toLowerCase();
-            return p && pn(w, a).score > 6 || w.indexOf(a) !== -1;
+          const a = (n() + "").toLowerCase(), g = this.configFinal.useFuzzySearch;
+          r = (p) => {
+            const w = (p + "").toLowerCase();
+            return g && pn(w, a).score > 6 || w.indexOf(a) !== -1;
           };
         }
         if (o) {
           const a = W(c);
-          for (let p = 0, f = a.length; p < f && !g; p++) {
-            const w = a[p], b = w.html, y = b || w.text;
-            g = !!y && r(y);
+          for (let g = 0, p = a.length; g < p && !h; g++) {
+            const w = a[g], b = w.html, y = b || w.text;
+            h = !!y && r(y);
           }
           if (c.keywords)
-            for (let p = 0; p < c.keywords.length && !g; p++)
-              g = r(c.keywords[p]);
+            for (let g = 0; g < c.keywords.length && !h; g++)
+              h = r(c.keywords[g]);
         }
-        i && !c.filters ? g = !1 : i && (!o || g) && (this.filterGroups.length ? g = this.doFiltering(c.filters) : (l = l || {
+        i && !c.filters ? h = !1 : i && (!o || h) && (this.filterGroups.length ? h = this.doFiltering(c.filters) : (l = l || {
           items: Object.keys(this.filtersFinal).map((a) => ({ name: a })),
           relation: this.configFinal.filterRelation
-        }, g = this.doFilteringForGroup(
+        }, h = this.doFilteringForGroup(
           this.filtersFinal,
           c.filters,
           l
         ), this.DEBUG && console.log("FILTER GROUPS CALCULATED", this.filterGroups)), this.DEBUG && (console.log(`
-`), console.log("ROW " + u, g, c.filters), console.log(`
-`))), t[u] = g;
+`), console.log("ROW " + u, h, c.filters), console.log(`
+`))), t[u] = h;
       }
       return t;
     },
@@ -3185,7 +3185,7 @@ const ko = {
         perPage: this.currentRowsPerPage,
         page: this.currentPage
       }, this.configFinal.columnFilters ? { columnFilters: this.columnFilterValues } : null), {
-        hiddenColumns: this.configFinal.columnPicker ? this.configFinal.columns.map((c, g) => !!this._isHiddenCol(g)) : this.configFinal.hiddenCols,
+        hiddenColumns: this.configFinal.columnPicker ? this.configFinal.columns.map((c, h) => !!this._isHiddenCol(h)) : this.configFinal.hiddenCols,
         sort: this.numberOfSorts > 0 ? {
           indexes: this.currentSortIndexes,
           columns: this.sortingColumns
@@ -3215,7 +3215,7 @@ const ko = {
           throw "Response data has to contain all property. Please see Readme.md for details";
         if (this._restoredPage !== void 0 && o.page === this._restoredPage) {
           this._restoredPage = void 0;
-          const g = this.currentRowsPerPage, a = g === "All" ? 1 : Math.max(1, Math.ceil(c.data.all / g));
+          const h = this.currentRowsPerPage, a = h === "All" ? 1 : Math.max(1, Math.ceil(c.data.all / h));
           if (o.page > a) {
             this._dropRestoredPage();
             return;
@@ -3567,20 +3567,20 @@ const Eo = {
      * @param rowIndex Index of clicked row
      */
     onRowClick(e, t) {
-      const s = Xt(e), n = (u) => s.some((c) => c instanceof HTMLElement && u(c));
+      const s = Xt(e), n = s.indexOf(this.$el), i = n < 0 ? s : s.slice(0, n), o = (h) => i.some((a) => a instanceof HTMLElement && h(a));
       if (this._isControlClick(e) || (e.target || {}).type === "checkbox" || // A click in a row's details (the default table or the details slot) is not a click on the row.
-      n(
-        (u) => u.classList.contains("generated-table") || u.classList.contains("generated-details")
-      ) && !this.nested)
+      o(
+        (h) => h.classList.contains("generated-table") || h.classList.contains("generated-details")
+      ))
         return;
-      const i = n((u) => u.tagName.toLowerCase() === "a"), o = n(
-        (u) => u.classList.contains("prevent-toggle")
-      ), r = t.toString(), l = parseInt(t);
-      if (this.hiddenColumns[r] && !i && !o) {
-        const u = this.rowsFinal[l], c = l;
-        this.openRows[r] ? (this.openRows[r] = !1, this.$emit("collapse:row", u, "collapse:row", c), this.$emit("expand:row", u, "collapse:row", c)) : (this.openRows[r] = !0, this.$emit("expand:row", u, "expand:row", c)), this.generatedUpdatedKey = Date.now();
+      const r = o((h) => h.tagName.toLowerCase() === "a"), l = o(
+        (h) => h.classList.contains("prevent-toggle")
+      ), u = t.toString(), c = parseInt(t);
+      if (this.hiddenColumns[u] && !r && !l) {
+        const h = this.rowsFinal[c], a = c;
+        this.openRows[u] ? (this.openRows[u] = !1, this.$emit("collapse:row", h, "collapse:row", a), this.$emit("expand:row", h, "collapse:row", a)) : (this.openRows[u] = !0, this.$emit("expand:row", h, "expand:row", a)), this.generatedUpdatedKey = Date.now();
       }
-      this.configFinal.enableRowTabIndex && (this.activeRow = this.activeRow === l ? null : l), this.$emit("click:row", this.rowsFinal[l], "click:row", e.target, e, l);
+      this.configFinal.enableRowTabIndex && (this.activeRow = this.activeRow === c ? null : c), this.$emit("click:row", this.rowsFinal[c], "click:row", e.target, e, c);
     },
     /**
      *
@@ -3624,8 +3624,8 @@ const Eo = {
      */
     _paintRows() {
       const { hoverClass: e, activeClass: t } = this.configFinal, s = (u) => u ? String(u).split(/\s+/).filter(Boolean) : [], n = /* @__PURE__ */ new Map(), i = (u, c) => {
-        for (const g of u)
-          n.set(g, [...n.get(g) || [], ...c]);
+        for (const h of u)
+          n.set(h, [...n.get(h) || [], ...c]);
       }, o = (u) => [].concat(this.$refs[u] || []);
       if (e && this._hoverTarget && this.$el.contains(this._hoverTarget) && i(
         [
@@ -3646,13 +3646,13 @@ const Eo = {
       }
       const r = this._painted || /* @__PURE__ */ new Map();
       for (const [u, c] of r) {
-        const g = n.get(u) || [];
-        u.classList.remove(...c.filter((a) => !g.includes(a)));
+        const h = n.get(u) || [];
+        u.classList.remove(...c.filter((a) => !h.includes(a)));
       }
       const l = /* @__PURE__ */ new Map();
       for (const [u, c] of n) {
-        const g = r.get(u) || [], a = c.filter(
-          (p) => g.includes(p) || !u.classList.contains(p)
+        const h = r.get(u) || [], a = c.filter(
+          (g) => h.includes(g) || !u.classList.contains(g)
         );
         u.classList.add(...a), l.set(u, a);
       }
@@ -3760,7 +3760,7 @@ const Eo = {
     },
     _observeFitTable() {
       const e = this._fitTable();
-      this._fitObserver && e && e !== this._fitTable && (this._fitTable && this._fitObserver.unobserve(this._fitTable), this._fitObserver.observe(e), this._fitTable = e);
+      this._fitObserver && e && e !== this._fitObservedTable && (this._fitObservedTable && this._fitObserver.unobserve(this._fitObservedTable), this._fitObserver.observe(e), this._fitObservedTable = e);
     },
     _scheduleFit() {
       if (typeof requestAnimationFrame == "undefined") {
@@ -3922,21 +3922,21 @@ const me = (e) => e != null && String(e).trim() !== "", rt = { column: 120, extr
     // resizableColumns: drags a column's edge. The DOM follows the pointer; the width is committed on release, so
     // moving the pointer renders nothing.
     _startResize(e, t) {
-      var p;
+      var g;
       const s = e.currentTarget, n = s.parentElement, i = this.$refs.table;
       this._freezeWidths();
       const o = getComputedStyle(i).direction === "rtl", r = e.clientX, l = n.getBoundingClientRect().width, u = i.getBoundingClientRect().width;
       let c = l;
-      (p = s.setPointerCapture) == null || p.call(s, e.pointerId);
-      const g = (f) => {
+      (g = s.setPointerCapture) == null || g.call(s, e.pointerId);
+      const h = (p) => {
         c = Math.max(
           Zt,
-          l + (o ? r - f.clientX : f.clientX - r)
+          l + (o ? r - p.clientX : p.clientX - r)
         ), n.style.width = c + "px", i.style.width = u + c - l + "px";
       }, a = () => {
-        s.removeEventListener("pointermove", g), s.removeEventListener("pointerup", a), s.removeEventListener("pointercancel", a), this._commitWidth(t, Math.round(c));
+        s.removeEventListener("pointermove", h), s.removeEventListener("pointerup", a), s.removeEventListener("pointercancel", a), this._commitWidth(t, Math.round(c));
       };
-      s.addEventListener("pointermove", g), s.addEventListener("pointerup", a), s.addEventListener("pointercancel", a);
+      s.addEventListener("pointermove", h), s.addEventListener("pointerup", a), s.addEventListener("pointercancel", a);
     },
     // resizableColumns: arrow keys on a focused edge narrow or widen its column.
     _resizeKeydown(e, t) {
@@ -3998,8 +3998,8 @@ const me = (e) => e != null && String(e).trim() !== "", rt = { column: 120, extr
           const r = this.configFinal.filterTypes[i];
           if (r === "range") {
             const u = me(o.min) ? parseFloat(o.min) : -1 / 0, c = me(o.max) ? parseFloat(o.max) : 1 / 0;
-            return (g) => {
-              const a = To(g);
+            return (h) => {
+              const a = To(h);
               return !isNaN(a) && a >= u && a <= c;
             };
           }
@@ -4106,11 +4106,11 @@ const me = (e) => e != null && String(e).trim() !== "", rt = { column: 120, extr
       e.filter((l, u) => l === "start" && t[u]).length && (this.hasGeneratedRows && !this.configFinal.hideRowToggle && n.push("toggle"), this.configFinal.select && this.configFinal.selectPosition === "pre" && n.push("selectPre"), this.$slots["row-prepend"] && n.push("prepend")), e.forEach((l, u) => l === "start" && t[u] && n.push(u)), e.some((l, u) => l === "end" && t[u]) && (this.configFinal.select && this.configFinal.selectPosition === "post" && i.push("selectPost"), this.$slots["row-append"] && i.push("append"));
       for (let l = e.length - 1; l >= 0; l--)
         e[l] === "end" && t[l] && i.push(l);
-      const r = (l, u) => l.slice(0, 10).forEach((c, g, a) => {
-        const p = Object.freeze({
-          cls: `quintable-pin quintable-pin-${u} quintable-pin-${u}-${g}` + (g === a.length - 1 ? " quintable-pin-edge" : "")
+      const r = (l, u) => l.slice(0, 10).forEach((c, h, a) => {
+        const g = Object.freeze({
+          cls: `quintable-pin quintable-pin-${u} quintable-pin-${u}-${h}` + (h === a.length - 1 ? " quintable-pin-edge" : "")
         });
-        typeof c == "number" ? s.cols[c] = p : s[c] = p;
+        typeof c == "number" ? s.cols[c] = g : s[c] = g;
       });
       return r(n, "start"), r(i, "end"), s.any = n.length + i.length > 0, Object.freeze(s);
     },
@@ -4155,10 +4155,10 @@ const me = (e) => e != null && String(e).trim() !== "", rt = { column: 120, extr
       if (o) {
         const l = {};
         o.split(",").forEach((u, c) => {
-          const [g, a] = u.split(":"), p = parseInt(g);
-          this.configFinal.sorts[p] && (l[p] = {
-            headline: this.configFinal.headlines[p],
-            index: p,
+          const [h, a] = u.split(":"), g = parseInt(h);
+          this.configFinal.sorts[g] && (l[g] = {
+            headline: this.configFinal.headlines[g],
+            index: g,
             asc: a !== "desc",
             order: c
           });
@@ -4221,17 +4221,17 @@ const me = (e) => e != null && String(e).trim() !== "", rt = { column: 120, extr
         u += this._rowHeight(e[l]), l++;
       o = Math.max(0, o - es), l = Math.min(t, l + es);
       let c = 0;
-      for (let p = 0; p < o; p++)
-        c += this._rowHeight(e[p]);
-      let g = 0;
-      for (let p = l; p < t; p++)
-        g += this._rowHeight(e[p]);
+      for (let g = 0; g < o; g++)
+        c += this._rowHeight(e[g]);
+      let h = 0;
+      for (let g = l; g < t; g++)
+        h += this._rowHeight(e[g]);
       const a = this.virtualRange;
-      (a.start !== o || a.end !== l || Math.abs(a.top - c) > 1 || Math.abs(a.bottom - g) > 1) && (this.virtualRange = {
+      (a.start !== o || a.end !== l || Math.abs(a.top - c) > 1 || Math.abs(a.bottom - h) > 1) && (this.virtualRange = {
         start: o,
         end: l,
         top: Math.round(c),
-        bottom: Math.round(g)
+        bottom: Math.round(h)
       });
     },
     // Measures the rendered rows (a row and its details) and corrects the window if their heights changed it.
@@ -4409,6 +4409,7 @@ const Vo = ["generated", "sticky"].map((e) => ({
       type: Boolean,
       default: !1
     },
+    // Deprecated, no effect: a nested table takes its own row clicks without it (onRowClick).
     nested: {
       type: Boolean,
       default: !1
@@ -4631,8 +4632,8 @@ const Vo = ["generated", "sticky"].map((e) => ({
       for (const r of this.visibleRowIndexes) {
         const l = W(this.rowsFinal[r]), u = {};
         for (let c = 0; c < t.length; c++) {
-          const g = t[c];
-          (g.sticky || g.alwaysExpanded && s[c]) && !n[c] && !(i && !o[c] && this.isColEmpty(c, r)) && (u[c] = l[c]);
+          const h = t[c];
+          (h.sticky || h.alwaysExpanded && s[c]) && !n[c] && !(i && !o[c] && this.isColEmpty(c, r)) && (u[c] = l[c]);
         }
         e[r] = u;
       }
@@ -4762,16 +4763,16 @@ const Vo = ["generated", "sticky"].map((e) => ({
     _renderRows() {
       const e = {}, t = this.configFinal.columnClasses, s = this.cellVisible, n = this.cellClassesParsed, i = this._fmtCells, o = this.uuid, r = this.configFinal.highlightSearch ? this._markQuery : "", l = this._pin.cols, u = this.configFinal.resizableColumns && this._layoutWidths ? " quintable-wrap-anywhere" : "";
       for (const c of this._renderedRowIndexes) {
-        const g = this.rowsFinal[c];
-        if (!g) continue;
-        const a = W(g), p = "vue-quintable-" + o + "-cell-" + c + "-", f = n[c], w = i[c], b = [];
+        const h = this.rowsFinal[c];
+        if (!h) continue;
+        const a = W(h), g = "vue-quintable-" + o + "-cell-" + c + "-", p = n[c], w = i[c], b = [];
         for (let y = 0; y < a.length; y++) {
           const P = a[y], j = !!(s[y] && P), A = w && w[y] || null;
           b.push(O({
             cell: P,
-            cls: (f && f[y] || "") + " " + (t[y] || "") + (l[y] ? " " + l[y].cls : "") + u,
+            cls: (p && p[y] || "") + " " + (t[y] || "") + (l[y] ? " " + l[y].cls : "") + u,
             vis: j,
-            key: p + y
+            key: g + y
           }, j ? O({
             tooltip: ts(P, "left")
           }, ns(
@@ -4793,18 +4794,18 @@ const Vo = ["generated", "sticky"].map((e) => ({
           return G(O({}, o), {
             open: u,
             cells: Object.keys(l).map((c) => {
-              const g = l[c], a = `${i}${o.kind}-row-cell-${n}-${c}`, p = t[n] && t[n][c], f = !!this.configFinal.columns[c].cellFormatter;
+              const h = l[c], a = `${i}${o.kind}-row-cell-${n}-${c}`, g = t[n] && t[n][c], p = !!this.configFinal.columns[c].cellFormatter;
               return O({
-                cell: g,
+                cell: h,
                 cIndex: c,
                 id: a,
                 key: r ? a + "-" + this.generatedUpdatedKey : a,
-                tooltip: u ? ts(g, "top") : null
+                tooltip: u ? ts(h, "top") : null
               }, u ? ns(
                 ss(
+                  h,
                   g,
                   p,
-                  f,
                   o.innerPrefix
                 ),
                 s
@@ -5198,21 +5199,21 @@ const Vo = ["generated", "sticky"].map((e) => ({
     },
     // storeState: reads the table's saved filters, search, page size, selection, page and sort.
     _restoreState() {
-      const e = (p) => `vue-quintable-${this.identifier}-${p}`, t = (p) => localStorage.getItem(e(p)), s = (p, f = !1) => {
-        const w = t(p);
+      const e = (g) => `vue-quintable-${this.identifier}-${g}`, t = (g) => localStorage.getItem(e(g)), s = (g, p = !1) => {
+        const w = t(g);
         if (!w)
           return null;
         try {
           const b = JSON.parse(w);
-          if (b && typeof b == "object" && Array.isArray(b) === f)
+          if (b && typeof b == "object" && Array.isArray(b) === p)
             return b;
         } catch (b) {
         }
-        return localStorage.removeItem(e(p)), null;
+        return localStorage.removeItem(e(g)), null;
       }, n = s("filters");
       if (n) {
-        for (const p in this.filters)
-          Object.prototype.hasOwnProperty.call(this.filters, p) && !Object.prototype.hasOwnProperty.call(n, p) && (n[p] = this.filters[p]);
+        for (const g in this.filters)
+          Object.prototype.hasOwnProperty.call(this.filters, g) && !Object.prototype.hasOwnProperty.call(n, g) && (n[g] = this.filters[g]);
         this.storedState.filters = n;
       }
       const i = t("query");
@@ -5227,11 +5228,11 @@ const Vo = ["generated", "sticky"].map((e) => ({
       u && (this.storedState["sort-indexes"] = u);
       const c = this.configFinal.resizableColumns ? s("column-widths") : null;
       c && (this.columnWidths = c);
-      const g = this.configFinal.columnFilters ? s("column-filters") : null;
-      g && (this.columnFilterValues = g);
+      const h = this.configFinal.columnFilters ? s("column-filters") : null;
+      h && (this.columnFilterValues = h);
       const a = this.configFinal.columnPicker ? s("hidden-columns", !0) : null;
       a && (this.userHiddenColumns = Object.fromEntries(
-        a.map((p) => [p, !0])
+        a.map((g) => [g, !0])
       ));
     }
   }
@@ -5365,8 +5366,8 @@ const Vo = ["generated", "sticky"].map((e) => ({
   class: "d-inline-block align-middle mb-2 quintable--table-footer-container--pagination-wrapper--pagination-container--visible-rows"
 }, Ul = { class: "footer slot slot-footer quintable--footer" };
 function Bl(e, t, s, n, i, o) {
-  const r = Oe("quintable-font-awesome-icon"), l = Oe("quintable-p-check"), u = Oe("quintable-details-box"), c = Oe("quintable-v-select"), g = cn("tooltip");
-  return d(), h("div", {
+  const r = Oe("quintable-font-awesome-icon"), l = Oe("quintable-p-check"), u = Oe("quintable-details-box"), c = Oe("quintable-v-select"), h = cn("tooltip");
+  return d(), f("div", {
     class: "table-wrapper quintable",
     style: $(
       typeof e.currentRowsPerPage == "number" ? { "--quintable-page-size": e.currentRowsPerPage } : null
@@ -5375,14 +5376,14 @@ function Bl(e, t, s, n, i, o) {
     F("div", $o, [
       R(e.$slots, "header", {}, void 0, !0)
     ]),
-    e.configFinal.columnPicker ? (d(), h("div", Io, [
+    e.configFinal.columnPicker ? (d(), f("div", Io, [
       F("details", {
         class: "quintable--column-picker",
         onToggle: t[0] || (t[0] = (...a) => e._onPickerToggle && e._onPickerToggle(...a))
       }, [
         F("summary", zo, _(e.configFinal.columnPickerPlaceholder), 1),
         F("div", xo, [
-          (d(!0), h(C, null, q(e._pickerColumns, (a) => (d(), h("label", {
+          (d(!0), f(C, null, q(e._pickerColumns, (a) => (d(), f("label", {
             key: a.index,
             class: "dropdown-item d-flex align-items-center gap-2 mb-0"
           }, [
@@ -5390,8 +5391,8 @@ function Bl(e, t, s, n, i, o) {
               type: "checkbox",
               class: "form-check-input mt-0",
               checked: a.visible,
-              disabled: a.visible && e._pickerColumns.filter((p) => p.visible).length <= 1,
-              onChange: (p) => e.toggleColumn(a.index)
+              disabled: a.visible && e._pickerColumns.filter((g) => g.visible).length <= 1,
+              onChange: (g) => e.toggleColumn(a.index)
             }, null, 40, Wo),
             F("span", {
               innerHTML: a.headline
@@ -5400,7 +5401,7 @@ function Bl(e, t, s, n, i, o) {
         ])
       ], 32)
     ])) : S("", !0),
-    e.configFinal.search ? (d(), h("div", {
+    e.configFinal.search ? (d(), f("div", {
       key: 1,
       class: k(["mb-3 quintable--search-container", e.configFinal.searchContainerClass])
     }, [
@@ -5441,7 +5442,7 @@ function Bl(e, t, s, n, i, o) {
       }]),
       style: $(e._scrollHeight ? { maxHeight: e._scrollHeight } : null)
     }, [
-      e.ajaxLoading ? S("", !0) : (d(), h("table", {
+      e.ajaxLoading ? S("", !0) : (d(), f("table", {
         key: 0,
         ref: "table",
         class: k(["vue-quintable table quintable--table-container--table", [
@@ -5452,23 +5453,23 @@ function Bl(e, t, s, n, i, o) {
         ]]),
         style: $(e._layoutWidths && e._layoutWidths.table)
       }, [
-        e.configFinal.headlines.length ? (d(), h("thead", Jo, [
+        e.configFinal.headlines.length ? (d(), f("thead", Jo, [
           F("tr", {
             class: k(["vue-quintable-header-row quintable--table-container--table--header-row", { "sort-icons-visible": e.configFinal.alwaysShowSortIcons }])
           }, [
-            o.hasGeneratedRows && !e.configFinal.hideRowToggle ? (d(), h("th", {
+            o.hasGeneratedRows && !e.configFinal.hideRowToggle ? (d(), f("th", {
               key: 0,
               class: k(["placeholder-th toggle-th toggle-cell quintable--table-container--table--header-row--placeholder-th", e._pin.toggle && e._pin.toggle.cls]),
               style: $(e._extraThStyle("toggle"))
             }, t[26] || (t[26] = [
               F("wbr", null, null, -1)
             ]), 6)) : S("", !0),
-            e.configFinal.select && e.configFinal.selectPosition === "pre" ? (d(), h("th", {
+            e.configFinal.select && e.configFinal.selectPosition === "pre" ? (d(), f("th", {
               key: 1,
               class: k(["select-th pre quintable--table-container--table--header-row--select-th quintable--table-container--table--header-row--select-th--pre", e._pin.selectPre && e._pin.selectPre.cls]),
               style: $(e._extraThStyle("selectPre"))
             }, [
-              e.configFinal.selectAll && !e.noRows ? (d(), h(C, { key: 0 }, [
+              e.configFinal.selectAll && !e.noRows ? (d(), f(C, { key: 0 }, [
                 e.$slots["select-all-checkbox"] ? R(e.$slots, "select-all-checkbox", {
                   key: 0,
                   checked: !!e.allSelectedProperty,
@@ -5500,7 +5501,7 @@ function Bl(e, t, s, n, i, o) {
                     ])
                   ]),
                   _: 1
-                }, 8, ["modelValue", "aria-label"])) : (d(), h("label", Zo, [
+                }, 8, ["modelValue", "aria-label"])) : (d(), f("label", Zo, [
                   J(F("input", {
                     "onUpdate:modelValue": t[4] || (t[4] = (a) => e.allSelectedProperty = a),
                     type: "checkbox",
@@ -5512,54 +5513,54 @@ function Bl(e, t, s, n, i, o) {
                 ]))
               ], 64)) : S("", !0)
             ], 6)) : S("", !0),
-            e.$slots["row-prepend"] ? (d(), h("th", {
+            e.$slots["row-prepend"] ? (d(), f("th", {
               key: 2,
               class: k(["row-prepend-th quintable--table-container--table--header-row--prepend-th", e._pin.prepend && e._pin.prepend.cls]),
               style: $(e._extraThStyle("prepend"))
             }, [
               R(e.$slots, "header-prepend", {}, void 0, !0)
             ], 6)) : S("", !0),
-            (d(!0), h(C, null, q(e.configFinal.headlines, (a, p) => (d(), h(C, null, [
-              o.cellVisible[p] ? (d(), h("th", H({
-                key: "headline-" + p,
+            (d(!0), f(C, null, q(e.configFinal.headlines, (a, g) => (d(), f(C, null, [
+              o.cellVisible[g] ? (d(), f("th", H({
+                key: "headline-" + g,
                 class: [
-                  o.headerClass[p],
-                  e._pin.cols[p] && e._pin.cols[p].cls
+                  o.headerClass[g],
+                  e._pin.cols[g] && e._pin.cols[g].cls
                 ],
-                style: e._thStyles[p],
-                "data-column": e.configFinal.resizableColumns ? p : null,
-                title: e.configFinal.columns[p].title,
+                style: e._thStyles[g],
+                "data-column": e.configFinal.resizableColumns ? g : null,
+                title: e.configFinal.columns[g].title,
                 ref_for: !0
-              }, e.configFinal.accessible ? e._headerA11y[p] : null, {
-                onClick: X((f) => e.setSortColumn(p), ["stop"]),
-                onKeydown: (f) => e._onHeaderKeydown(f, p)
+              }, e.configFinal.accessible ? e._headerA11y[g] : null, {
+                onClick: X((p) => e.setSortColumn(g), ["stop"]),
+                onKeydown: (p) => e._onHeaderKeydown(p, g)
               }), [
-                o.showHeadlines[p] && e.$slots.headline ? (d(), h("span", tr, [
+                o.showHeadlines[g] && e.$slots.headline ? (d(), f("span", tr, [
                   R(e.$slots, "headline", {
-                    column: e.configFinal.columns[p],
-                    index: p,
+                    column: e.configFinal.columns[g],
+                    index: g,
                     headline: a
                   }, void 0, !0)
-                ])) : o.showHeadlines[p] ? (d(), h("span", {
+                ])) : o.showHeadlines[g] ? (d(), f("span", {
                   key: 1,
                   class: "headline quintable--table-container--table--header-row--th--headline",
                   innerHTML: a
-                }, null, 8, sr)) : (d(), h("span", nr, t[27] || (t[27] = [
+                }, null, 8, sr)) : (d(), f("span", nr, t[27] || (t[27] = [
                   F("wbr", null, null, -1)
                 ]))),
-                e.configFinal.sorts[p] ? (d(), h("span", {
+                e.configFinal.sorts[g] ? (d(), f("span", {
                   key: 3,
-                  class: k(["sorting-icon quintable--table-container--table--header-row--th--sorting-icon", { sorted: i.currentSortIndexes[p] }])
+                  class: k(["sorting-icon quintable--table-container--table--header-row--th--sorting-icon", { sorted: i.currentSortIndexes[g] }])
                 }, [
                   e.$slots["sort-icon"] ? R(e.$slots, "sort-icon", {
                     key: 0,
-                    column: e.configFinal.columns[p],
-                    index: p,
-                    direction: e._sortDirection(p)
-                  }, void 0, !0) : i.currentSortIndexes[p] ? (d(), E(r, {
+                    column: e.configFinal.columns[g],
+                    index: g,
+                    direction: e._sortDirection(g)
+                  }, void 0, !0) : i.currentSortIndexes[g] ? (d(), E(r, {
                     key: 2,
-                    icon: i.currentSortIndexes[p].asc ? "arrow-up-short-wide" : "arrow-down-wide-short"
-                  }, null, 8, ["icon"])) : (d(), h(C, { key: 1 }, [
+                    icon: i.currentSortIndexes[g].asc ? "arrow-up-short-wide" : "arrow-down-wide-short"
+                  }, null, 8, ["icon"])) : (d(), f(C, { key: 1 }, [
                     N(r, {
                       icon: "up-long",
                       "width-auto": ""
@@ -5569,45 +5570,45 @@ function Bl(e, t, s, n, i, o) {
                       "width-auto": ""
                     })
                   ], 64)),
-                  i.currentSortIndexes[p] ? (d(), h("span", {
+                  i.currentSortIndexes[g] ? (d(), f("span", {
                     key: 3,
                     class: "ms-1 text-muted",
-                    onClick: X((f) => e.removeSort(p), ["stop", "prevent"])
+                    onClick: X((p) => e.removeSort(g), ["stop", "prevent"])
                   }, [
-                    e.numberOfSorts > 1 ? (d(), h("span", or, _(i.currentSortIndexes[p].order + 1), 1)) : (d(), h("small", rr, [
+                    e.numberOfSorts > 1 ? (d(), f("span", or, _(i.currentSortIndexes[g].order + 1), 1)) : (d(), f("small", rr, [
                       N(r, { icon: "xmark" })
                     ]))
                   ], 8, ir)) : S("", !0)
                 ], 2)) : S("", !0),
-                e.configFinal.resizableColumns && e.configFinal.columns[p].resizable !== !1 ? (d(), h("span", {
+                e.configFinal.resizableColumns && e.configFinal.columns[g].resizable !== !1 ? (d(), f("span", {
                   key: 4,
                   class: "quintable--resize-handle",
                   role: "separator",
                   "aria-orientation": "vertical",
                   tabindex: "0",
                   "aria-label": e.configFinal.resizeColumnLabel,
-                  "aria-valuenow": i.columnWidths[p] || null,
-                  onPointerdown: X((f) => e._startResize(f, p), ["stop", "prevent"]),
+                  "aria-valuenow": i.columnWidths[g] || null,
+                  onPointerdown: X((p) => e._startResize(p, g), ["stop", "prevent"]),
                   onClick: t[6] || (t[6] = X(() => {
                   }, ["stop"])),
-                  onDblclick: t[7] || (t[7] = X((f) => e.resetColumnWidths(), ["stop"])),
-                  onKeydown: X((f) => e._resizeKeydown(f, p), ["stop"])
+                  onDblclick: t[7] || (t[7] = X((p) => e.resetColumnWidths(), ["stop"])),
+                  onKeydown: X((p) => e._resizeKeydown(p, g), ["stop"])
                 }, null, 40, lr)) : S("", !0)
               ], 16, er)) : S("", !0)
             ], 64))), 256)),
-            e.$slots["row-append"] ? (d(), h("th", {
+            e.$slots["row-append"] ? (d(), f("th", {
               key: 3,
               class: k(["row-append-th quintable--table-container--table--header-row--append-th", e._pin.append && e._pin.append.cls]),
               style: $(e._extraThStyle("append"))
             }, [
               R(e.$slots, "header-append", {}, void 0, !0)
             ], 6)) : S("", !0),
-            e.configFinal.select && e.configFinal.selectPosition === "post" ? (d(), h("th", {
+            e.configFinal.select && e.configFinal.selectPosition === "post" ? (d(), f("th", {
               key: 4,
               class: k(["select-th post quintable--table-container--table--header-row--select-th quintable--table-container--table--header-row--select-th--post", e._pin.selectPost && e._pin.selectPost.cls]),
               style: $(e._extraThStyle("selectPost"))
             }, [
-              e.configFinal.selectAll && !e.noRows ? (d(), h(C, { key: 0 }, [
+              e.configFinal.selectAll && !e.noRows ? (d(), f(C, { key: 0 }, [
                 e.$slots["select-all-checkbox"] ? R(e.$slots, "select-all-checkbox", {
                   key: 0,
                   checked: !!e.allSelectedProperty,
@@ -5639,7 +5640,7 @@ function Bl(e, t, s, n, i, o) {
                     ])
                   ]),
                   _: 1
-                }, 8, ["modelValue", "aria-label"])) : (d(), h("label", ar, [
+                }, 8, ["modelValue", "aria-label"])) : (d(), f("label", ar, [
                   J(F("input", {
                     "onUpdate:modelValue": t[10] || (t[10] = (a) => e.allSelectedProperty = a),
                     type: "checkbox",
@@ -5652,68 +5653,68 @@ function Bl(e, t, s, n, i, o) {
               ], 64)) : S("", !0)
             ], 6)) : S("", !0)
           ], 2),
-          e.configFinal.columnFilters ? (d(), h("tr", ur, [
-            o.hasGeneratedRows && !e.configFinal.hideRowToggle ? (d(), h("th", {
+          e.configFinal.columnFilters ? (d(), f("tr", ur, [
+            o.hasGeneratedRows && !e.configFinal.hideRowToggle ? (d(), f("th", {
               key: 0,
               class: k(e._pin.toggle && e._pin.toggle.cls)
             }, null, 2)) : S("", !0),
-            e.configFinal.select && e.configFinal.selectPosition === "pre" ? (d(), h("th", {
+            e.configFinal.select && e.configFinal.selectPosition === "pre" ? (d(), f("th", {
               key: 1,
               class: k(e._pin.selectPre && e._pin.selectPre.cls)
             }, null, 2)) : S("", !0),
-            e.$slots["row-prepend"] ? (d(), h("th", {
+            e.$slots["row-prepend"] ? (d(), f("th", {
               key: 2,
               class: k(e._pin.prepend && e._pin.prepend.cls)
             }, null, 2)) : S("", !0),
-            (d(!0), h(C, null, q(e.configFinal.headlines, (a, p) => (d(), h(C, null, [
-              o.cellVisible[p] ? (d(), h("th", {
-                key: "filter-" + p,
+            (d(!0), f(C, null, q(e.configFinal.headlines, (a, g) => (d(), f(C, null, [
+              o.cellVisible[g] ? (d(), f("th", {
+                key: "filter-" + g,
                 class: k([
-                  e.configFinal.columnClasses[p],
-                  e._pin.cols[p] && e._pin.cols[p].cls
+                  e.configFinal.columnClasses[g],
+                  e._pin.cols[g] && e._pin.cols[g].cls
                 ])
               }, [
-                e.configFinal.filterTypes[p] === "text" ? (d(), h("input", {
+                e.configFinal.filterTypes[g] === "text" ? (d(), f("input", {
                   key: 0,
                   type: "search",
                   class: "form-control form-control-sm",
                   placeholder: e.configFinal.columnFilterPlaceholder,
-                  "aria-label": e._filterLabel(p),
-                  value: i.columnFilterValues[p] || "",
-                  onInput: (f) => e._onFilterInput(p, f)
-                }, null, 40, dr)) : e.configFinal.filterTypes[p] === "select" ? (d(), h("select", {
+                  "aria-label": e._filterLabel(g),
+                  value: i.columnFilterValues[g] || "",
+                  onInput: (p) => e._onFilterInput(g, p)
+                }, null, 40, dr)) : e.configFinal.filterTypes[g] === "select" ? (d(), f("select", {
                   key: 1,
                   class: "form-select form-select-sm",
-                  "aria-label": e._filterLabel(p),
-                  value: i.columnFilterValues[p] || "",
-                  onChange: (f) => e._onFilterInput(p, f)
+                  "aria-label": e._filterLabel(g),
+                  value: i.columnFilterValues[g] || "",
+                  onChange: (p) => e._onFilterInput(g, p)
                 }, [
                   F("option", fr, _(e.configFinal.columnFilterAllLabel), 1),
-                  (d(!0), h(C, null, q(e._columnFilterOptions[p], (f) => (d(), h("option", {
-                    key: f,
-                    value: f
-                  }, _(f), 9, pr))), 128))
-                ], 40, hr)) : e.configFinal.filterTypes[p] === "range" ? (d(), h("div", gr, [
-                  (d(), h(C, null, q(["min", "max"], (f) => {
+                  (d(!0), f(C, null, q(e._columnFilterOptions[g], (p) => (d(), f("option", {
+                    key: p,
+                    value: p
+                  }, _(p), 9, pr))), 128))
+                ], 40, hr)) : e.configFinal.filterTypes[g] === "range" ? (d(), f("div", gr, [
+                  (d(), f(C, null, q(["min", "max"], (p) => {
                     var w;
                     return F("input", {
-                      key: f,
+                      key: p,
                       type: "number",
                       class: "form-control form-control-sm",
-                      placeholder: f === "min" ? e.configFinal.columnFilterMinLabel : e.configFinal.columnFilterMaxLabel,
-                      "aria-label": e._filterLabel(p) + " " + (f === "min" ? e.configFinal.columnFilterMinLabel : e.configFinal.columnFilterMaxLabel),
-                      value: (w = (i.columnFilterValues[p] || {})[f]) != null ? w : "",
-                      onInput: (b) => e._onFilterInput(p, b, f)
+                      placeholder: p === "min" ? e.configFinal.columnFilterMinLabel : e.configFinal.columnFilterMaxLabel,
+                      "aria-label": e._filterLabel(g) + " " + (p === "min" ? e.configFinal.columnFilterMinLabel : e.configFinal.columnFilterMaxLabel),
+                      value: (w = (i.columnFilterValues[g] || {})[p]) != null ? w : "",
+                      onInput: (b) => e._onFilterInput(g, b, p)
                     }, null, 40, mr);
                   }), 64))
                 ])) : S("", !0)
               ], 2)) : S("", !0)
             ], 64))), 256)),
-            e.$slots["row-append"] ? (d(), h("th", {
+            e.$slots["row-append"] ? (d(), f("th", {
               key: 3,
               class: k(e._pin.append && e._pin.append.cls)
             }, null, 2)) : S("", !0),
-            e.configFinal.select && e.configFinal.selectPosition === "post" ? (d(), h("th", {
+            e.configFinal.select && e.configFinal.selectPosition === "post" ? (d(), f("th", {
               key: 4,
               class: k(e._pin.selectPost && e._pin.selectPost.cls)
             }, null, 2)) : S("", !0)
@@ -5724,32 +5725,32 @@ function Bl(e, t, s, n, i, o) {
           onMouseleave: t[14] || (t[14] = (...a) => e.onMouseleaveTable && e.onMouseleaveTable(...a)),
           onMouseover: t[15] || (t[15] = (...a) => e.onCellMouseover && e.onCellMouseover(...a))
         }, [
-          e.configFinal.virtualScroll ? (d(), h("tr", br, [
+          e.configFinal.virtualScroll ? (d(), f("tr", br, [
             F("td", {
               colspan: o.columnCount + (e.$slots["row-prepend"] ? 1 : 0) + (e.$slots["row-append"] ? 1 : 0),
               class: "quintable--virtual-spacer-cell",
               style: $({ height: i.virtualRange.top + "px" })
             }, null, 12, wr)
           ])) : S("", !0),
-          (d(!0), h(C, null, q(e._renderedRowIndexes, (a, p) => (d(), h(C, {
-            key: e.configFinal.reuseRows ? p : `vue-quintable-${i.uuid}-row-${a}-${i.essentialsKey}`
+          (d(!0), f(C, null, q(e._renderedRowIndexes, (a, g) => (d(), f(C, {
+            key: e.configFinal.reuseRows ? g : `vue-quintable-${i.uuid}-row-${a}-${i.essentialsKey}`
           }, [
-            J((d(), h("tr", {
+            J((d(), f("tr", {
               id: "vue-quintable-" + i.uuid + "-row-" + a,
               ref_for: !0,
               ref: "row-highlighted-" + a,
               class: k([o.rowClasses[a], "vue-quintable-row quintable--table-container--table--tbody--row"]),
               style: $(o.hiddenColumns[a] > 0 ? "cursor:pointer;" : ""),
-              onClick: (f) => e.onRowClick(f, a),
-              onAuxclick: (f) => e.onRowAuxClick(f, a),
-              onMousedown: t[13] || (t[13] = (f) => e.onRowMousedown(f)),
-              onMouseenter: (f) => e._hoverRow(a, f)
+              onClick: (p) => e.onRowClick(p, a),
+              onAuxclick: (p) => e.onRowAuxClick(p, a),
+              onMousedown: t[13] || (t[13] = (p) => e.onRowMousedown(p)),
+              onMouseenter: (p) => e._hoverRow(a, p)
             }, [
-              o.hasGeneratedRows && !e.configFinal.hideRowToggle ? (d(), h("td", {
+              o.hasGeneratedRows && !e.configFinal.hideRowToggle ? (d(), f("td", {
                 key: 0,
                 class: k(["toggle toggle-td toggle-cell quintable--table-container--table--tbody--row--toggle-td", e._pin.toggle && e._pin.toggle.cls])
               }, [
-                e.configFinal.accessible && o.hiddenColumns[a] > 0 ? (d(), h("button", H({
+                e.configFinal.accessible && o.hiddenColumns[a] > 0 ? (d(), f("button", H({
                   key: 0,
                   ref_for: !0
                 }, e._toggleA11y(a)), [
@@ -5758,29 +5759,29 @@ function Bl(e, t, s, n, i, o) {
                     row: o.rowsFinal[a],
                     index: a,
                     expanded: !!i.openRows[a]
-                  }, void 0, !0) : i.openRows[a] ? (d(), h("span", kr, [
+                  }, void 0, !0) : i.openRows[a] ? (d(), f("span", kr, [
                     N(r, {
                       "fixed-width": "",
                       icon: e.configFinal.expandedRowIcon
                     }, null, 8, ["icon"])
-                  ])) : (d(), h("span", Sr, [
+                  ])) : (d(), f("span", Sr, [
                     N(r, {
                       "fixed-width": "",
                       icon: e.configFinal.collapsedRowIcon
                     }, null, 8, ["icon"])
                   ]))
-                ], 16)) : o.hiddenColumns[a] > 0 ? (d(), h("span", Fr, [
+                ], 16)) : o.hiddenColumns[a] > 0 ? (d(), f("span", Fr, [
                   e.$slots["toggle-icon"] ? R(e.$slots, "toggle-icon", {
                     key: 0,
                     row: o.rowsFinal[a],
                     index: a,
                     expanded: !!i.openRows[a]
-                  }, void 0, !0) : i.openRows[a] ? (d(), h("span", vr, [
+                  }, void 0, !0) : i.openRows[a] ? (d(), f("span", vr, [
                     N(r, {
                       "fixed-width": "",
                       icon: e.configFinal.expandedRowIcon
                     }, null, 8, ["icon"])
-                  ])) : (d(), h("span", Rr, [
+                  ])) : (d(), f("span", Rr, [
                     N(r, {
                       "fixed-width": "",
                       icon: e.configFinal.collapsedRowIcon
@@ -5788,30 +5789,30 @@ function Bl(e, t, s, n, i, o) {
                   ]))
                 ])) : S("", !0)
               ], 2)) : S("", !0),
-              e.configFinal.select && e.configFinal.selectPosition === "pre" ? (d(), h("td", {
+              e.configFinal.select && e.configFinal.selectPosition === "pre" ? (d(), f("td", {
                 key: 1,
                 class: k(["select-td pre quintable--table-container--table--tbody--row--select-td quintable--table-container--table--tbody--row--select-td--pre", [
                   { "disabled-select": o.rowsFinal[a].disableSelect },
                   e._pin.selectPre && e._pin.selectPre.cls
                 ]])
               }, [
-                !o.rowsFinal[a].disableSelect || o.rowsFinal[a].showDisabledSelect ? (d(), h(C, { key: 0 }, [
+                !o.rowsFinal[a].disableSelect || o.rowsFinal[a].showDisabledSelect ? (d(), f(C, { key: 0 }, [
                   e.$slots["select-checkbox"] ? R(e.$slots, "select-checkbox", {
                     key: 0,
                     row: o.rowsFinal[a],
                     index: a,
                     checked: !!i.selected[a],
                     disabled: !!o.rowsFinal[a].disableSelect,
-                    toggle: (f) => e._toggleSelect(a, f)
+                    toggle: (p) => e._toggleSelect(a, p)
                   }, void 0, !0) : e.configFinal.prettySelect ? (d(), E(l, {
                     key: 1,
                     modelValue: i.selected[a],
-                    "onUpdate:modelValue": (f) => i.selected[a] = f,
+                    "onUpdate:modelValue": (p) => i.selected[a] = p,
                     "aria-label": e.configFinal.accessible ? e.configFinal.selectRowLabel + " " + (o._visibleRowIndexMap[a] + 1) : null,
                     name: "check",
                     class: "p-icon",
                     disabled: o.rowsFinal[a].disableSelect,
-                    onChange: (f) => e.checkListener(f, a)
+                    onChange: (p) => e.checkListener(p, a)
                   }, {
                     extra: ne(() => [
                       F("span", null, [
@@ -5823,20 +5824,20 @@ function Bl(e, t, s, n, i, o) {
                       ])
                     ]),
                     _: 2
-                  }, 1032, ["modelValue", "onUpdate:modelValue", "aria-label", "disabled", "onChange"])) : (d(), h("label", Cr, [
+                  }, 1032, ["modelValue", "onUpdate:modelValue", "aria-label", "disabled", "onChange"])) : (d(), f("label", Cr, [
                     J(F("input", {
-                      "onUpdate:modelValue": (f) => i.selected[a] = f,
+                      "onUpdate:modelValue": (p) => i.selected[a] = p,
                       type: "checkbox",
                       "aria-label": e.configFinal.accessible ? e.configFinal.selectRowLabel + " " + (o._visibleRowIndexMap[a] + 1) : null,
                       disabled: o.rowsFinal[a].disableSelect,
-                      onChange: (f) => e.checkListener(f, a)
+                      onChange: (p) => e.checkListener(p, a)
                     }, null, 40, Pr), [
                       [_e, i.selected[a]]
                     ])
                   ]))
                 ], 64)) : S("", !0)
               ], 2)) : S("", !0),
-              e.$slots["row-prepend"] ? (d(), h("td", {
+              e.$slots["row-prepend"] ? (d(), f("td", {
                 key: 2,
                 class: k(["row-prepend-td quintable--table-container--table--tbody--row--prepend-td", e._pin.prepend && e._pin.prepend.cls])
               }, [
@@ -5845,72 +5846,72 @@ function Bl(e, t, s, n, i, o) {
                   index: a
                 }, void 0, !0)
               ], 2)) : S("", !0),
-              (d(!0), h(C, null, q(o._renderRows[a], (f, w) => (d(), h(C, null, [
-                f.vis ? J((d(), h("td", {
-                  id: f.key,
-                  key: e.configFinal.reuseRows ? w : f.key,
-                  class: k(["vue-quintable-cell quintable--table-container--table--tbody--row--cell", f.cls]),
-                  onClick: (b) => e.onCellClick(b, f.cell),
-                  onAuxclick: (b) => e.onCellAuxClick(b, f.cell),
+              (d(!0), f(C, null, q(o._renderRows[a], (p, w) => (d(), f(C, null, [
+                p.vis ? J((d(), f("td", {
+                  id: p.key,
+                  key: e.configFinal.reuseRows ? w : p.key,
+                  class: k(["vue-quintable-cell quintable--table-container--table--tbody--row--cell", p.cls]),
+                  onClick: (b) => e.onCellClick(b, p.cell),
+                  onAuxclick: (b) => e.onCellAuxClick(b, p.cell),
                   onMousedown: t[12] || (t[12] = (b) => e.onCellMousedown(b))
                 }, [
                   e.$slots["cell-complete"] || e.$slots["cell-content"] ? R(e.$slots, "cell-complete", {
                     key: 0,
-                    cell: f.cell
+                    cell: p.cell
                   }, () => [
                     R(e.$slots, "cell-content", {
-                      cell: f.cell
+                      cell: p.cell
                     }, () => [
-                      f.kind === "component" ? (d(), h("div", {
+                      p.kind === "component" ? (d(), f("div", {
                         key: 0,
-                        class: k(["cell-inner", f.innerClass])
+                        class: k(["cell-inner", p.innerClass])
                       }, [
-                        (d(), E(Ee(f.value.name), H({ ref_for: !0 }, f.value.props, { onAction: e.handleComponentEvent }), null, 16, ["onAction"]))
-                      ], 2)) : f.kind === "html" ? (d(), h("div", {
+                        (d(), E(Ee(p.value.name), H({ ref_for: !0 }, p.value.props, { onAction: e.handleComponentEvent }), null, 16, ["onAction"]))
+                      ], 2)) : p.kind === "html" ? (d(), f("div", {
                         key: 1,
-                        class: k(["cell-inner", f.innerClass]),
-                        innerHTML: f.value
-                      }, null, 10, _r)) : f.kind === "text" && f.marks ? (d(), h("div", {
+                        class: k(["cell-inner", p.innerClass]),
+                        innerHTML: p.value
+                      }, null, 10, _r)) : p.kind === "text" && p.marks ? (d(), f("div", {
                         key: 2,
-                        class: k(["cell-inner", f.innerClass])
+                        class: k(["cell-inner", p.innerClass])
                       }, [
-                        (d(!0), h(C, null, q(f.marks, (b, y) => (d(), h(C, { key: y }, [
-                          b.mark ? (d(), h("mark", Er, _(b.text), 1)) : (d(), h(C, { key: 1 }, [
+                        (d(!0), f(C, null, q(p.marks, (b, y) => (d(), f(C, { key: y }, [
+                          b.mark ? (d(), f("mark", Er, _(b.text), 1)) : (d(), f(C, { key: 1 }, [
                             ie(_(b.text), 1)
                           ], 64))
                         ], 64))), 128))
-                      ], 2)) : f.kind === "text" ? (d(), h("div", {
+                      ], 2)) : p.kind === "text" ? (d(), f("div", {
                         key: 3,
-                        class: k(["cell-inner", f.innerClass])
-                      }, _(f.value), 3)) : S("", !0)
+                        class: k(["cell-inner", p.innerClass])
+                      }, _(p.value), 3)) : S("", !0)
                     ], !0)
-                  ], !0) : f.kind === "component" ? (d(), h("div", {
+                  ], !0) : p.kind === "component" ? (d(), f("div", {
                     key: 1,
-                    class: k(["cell-inner", f.innerClass])
+                    class: k(["cell-inner", p.innerClass])
                   }, [
-                    (d(), E(Ee(f.value.name), H({ ref_for: !0 }, f.value.props, { onAction: e.handleComponentEvent }), null, 16, ["onAction"]))
-                  ], 2)) : f.kind === "html" ? (d(), h("div", {
+                    (d(), E(Ee(p.value.name), H({ ref_for: !0 }, p.value.props, { onAction: e.handleComponentEvent }), null, 16, ["onAction"]))
+                  ], 2)) : p.kind === "html" ? (d(), f("div", {
                     key: 2,
-                    class: k(["cell-inner", f.innerClass]),
-                    innerHTML: f.value
-                  }, null, 10, Ar)) : f.kind === "text" && f.marks ? (d(), h("div", {
+                    class: k(["cell-inner", p.innerClass]),
+                    innerHTML: p.value
+                  }, null, 10, Ar)) : p.kind === "text" && p.marks ? (d(), f("div", {
                     key: 3,
-                    class: k(["cell-inner", f.innerClass])
+                    class: k(["cell-inner", p.innerClass])
                   }, [
-                    (d(!0), h(C, null, q(f.marks, (b, y) => (d(), h(C, { key: y }, [
-                      b.mark ? (d(), h("mark", Tr, _(b.text), 1)) : (d(), h(C, { key: 1 }, [
+                    (d(!0), f(C, null, q(p.marks, (b, y) => (d(), f(C, { key: y }, [
+                      b.mark ? (d(), f("mark", Tr, _(b.text), 1)) : (d(), f(C, { key: 1 }, [
                         ie(_(b.text), 1)
                       ], 64))
                     ], 64))), 128))
-                  ], 2)) : f.kind === "text" ? (d(), h("div", {
+                  ], 2)) : p.kind === "text" ? (d(), f("div", {
                     key: 4,
-                    class: k(["cell-inner", f.innerClass])
-                  }, _(f.value), 3)) : S("", !0)
+                    class: k(["cell-inner", p.innerClass])
+                  }, _(p.value), 3)) : S("", !0)
                 ], 42, Or)), [
-                  [g, f.tooltip]
+                  [h, p.tooltip]
                 ]) : S("", !0)
               ], 64))), 256)),
-              e.$slots["row-append"] ? (d(), h("td", {
+              e.$slots["row-append"] ? (d(), f("td", {
                 key: 3,
                 class: k(["row-append-td quintable--table-container--table--tbody--row--append-td", e._pin.append && e._pin.append.cls])
               }, [
@@ -5919,30 +5920,30 @@ function Bl(e, t, s, n, i, o) {
                   index: a
                 }, void 0, !0)
               ], 2)) : S("", !0),
-              e.configFinal.select && e.configFinal.selectPosition === "post" ? (d(), h("td", {
+              e.configFinal.select && e.configFinal.selectPosition === "post" ? (d(), f("td", {
                 key: 4,
                 class: k(["select-td post quintable--table-container--table--tbody--row--select-td quintable--table-container--table--tbody--row--select-td--post", [
                   { "disabled-select": o.rowsFinal[a].disableSelect },
                   e._pin.selectPost && e._pin.selectPost.cls
                 ]])
               }, [
-                !o.rowsFinal[a].disableSelect || o.rowsFinal[a].showDisabledSelect ? (d(), h(C, { key: 0 }, [
+                !o.rowsFinal[a].disableSelect || o.rowsFinal[a].showDisabledSelect ? (d(), f(C, { key: 0 }, [
                   e.$slots["select-checkbox"] ? R(e.$slots, "select-checkbox", {
                     key: 0,
                     row: o.rowsFinal[a],
                     index: a,
                     checked: !!i.selected[a],
                     disabled: !!o.rowsFinal[a].disableSelect,
-                    toggle: (f) => e._toggleSelect(a, f)
+                    toggle: (p) => e._toggleSelect(a, p)
                   }, void 0, !0) : e.configFinal.prettySelect ? (d(), E(l, {
                     key: 1,
                     modelValue: i.selected[a],
-                    "onUpdate:modelValue": (f) => i.selected[a] = f,
+                    "onUpdate:modelValue": (p) => i.selected[a] = p,
                     "aria-label": e.configFinal.accessible ? e.configFinal.selectRowLabel + " " + (o._visibleRowIndexMap[a] + 1) : null,
                     name: "check",
                     class: "p-icon",
                     disabled: o.rowsFinal[a].disableSelect,
-                    onChange: (f) => e.checkListener(f, a)
+                    onChange: (p) => e.checkListener(p, a)
                   }, {
                     extra: ne(() => [
                       F("span", null, [
@@ -5954,13 +5955,13 @@ function Bl(e, t, s, n, i, o) {
                       ])
                     ]),
                     _: 2
-                  }, 1032, ["modelValue", "onUpdate:modelValue", "aria-label", "disabled", "onChange"])) : (d(), h("label", qr, [
+                  }, 1032, ["modelValue", "onUpdate:modelValue", "aria-label", "disabled", "onChange"])) : (d(), f("label", qr, [
                     J(F("input", {
-                      "onUpdate:modelValue": (f) => i.selected[a] = f,
+                      "onUpdate:modelValue": (p) => i.selected[a] = p,
                       type: "checkbox",
                       "aria-label": e.configFinal.accessible ? e.configFinal.selectRowLabel + " " + (o._visibleRowIndexMap[a] + 1) : null,
                       disabled: o.rowsFinal[a].disableSelect,
-                      onChange: (f) => e.checkListener(f, a)
+                      onChange: (p) => e.checkListener(p, a)
                     }, null, 40, Lr), [
                       [_e, i.selected[a]]
                     ])
@@ -5968,15 +5969,15 @@ function Bl(e, t, s, n, i, o) {
                 ], 64)) : S("", !0)
               ], 2)) : S("", !0)
             ], 46, yr)), [
-              [g, {
+              [h, {
                 placement: "top",
                 content: o.rowsFinal[a].tooltip,
                 trigger: o.rowsFinal[a].tooltip ? "hover" : "manual",
                 offset: 5
               }]
             ]),
-            (o.generatedRows[a] || o.stickyRows[a]) && o.visibleRows[a] ? (d(), h(C, { key: 0 }, [
-              i.generatedUpdatedKey && i.openRows[a] && Object.keys(o.generatedRows[a]).length || Object.keys(o.stickyRows[a]).length ? (d(), h("tr", {
+            (o.generatedRows[a] || o.stickyRows[a]) && o.visibleRows[a] ? (d(), f(C, { key: 0 }, [
+              i.generatedUpdatedKey && i.openRows[a] && Object.keys(o.generatedRows[a]).length || Object.keys(o.stickyRows[a]).length ? (d(), f("tr", {
                 key: "generated-row-" + a + "-" + i.essentialsKey + "-" + i.generatedUpdatedKey,
                 ref_for: !0,
                 ref: "generated-row-highlighted-" + a,
@@ -5984,48 +5985,48 @@ function Bl(e, t, s, n, i, o) {
                   "parent-row-expanded": i.openRows[a],
                   "parent-row-collapsed": o.hiddenColumns[a] > 0 && !i.openRows[a]
                 }]),
-                onMouseenter: (f) => e._hoverRow(a, f),
-                onClick: (f) => e.onRowClick(f, a)
+                onMouseenter: (p) => e._hoverRow(a, p),
+                onClick: (p) => e.onRowClick(p, a)
               }, [
                 F("td", {
                   colspan: o.columnCount + (e.$slots["row-prepend"] ? 1 : 0) + (e.$slots["row-append"] ? 1 : 0),
                   class: "ps-0 pe-0 pt-0"
                 }, [
                   N(u, { row: a }, {
-                    default: ne(({ hovered: f }) => [
-                      e.$slots.details ? (d(), h("div", Mr, [
+                    default: ne(({ hovered: p }) => [
+                      e.$slots.details ? (d(), f("div", Mr, [
                         R(e.$slots, "details", {
                           row: o.rowsFinal[a],
                           index: a,
                           cells: o._detailsSlotCells(a),
-                          hovered: f
+                          hovered: p
                         }, void 0, !0)
-                      ])) : (d(), h("table", Ur, [
+                      ])) : (d(), f("table", Ur, [
                         F("tbody", null, [
-                          (d(!0), h(C, null, q(o._detailCells[a], (w) => (d(), h(C, {
+                          (d(!0), f(C, null, q(o._detailCells[a], (w) => (d(), f(C, {
                             key: w.kind
                           }, [
-                            (d(!0), h(C, null, q(w.cells, (b) => (d(), h(C, {
+                            (d(!0), f(C, null, q(w.cells, (b) => (d(), f(C, {
                               key: b.key
                             }, [
-                              w.open ? (d(), h("tr", {
+                              w.open ? (d(), f("tr", {
                                 key: 0,
                                 id: b.id,
                                 class: k(w.rowClass)
                               }, [
-                                !e.configFinal.hideRowToggle && o.generatedRows[a] && Object.keys(o.generatedRows[a]).length ? (d(), h("td", Vr, [
-                                  o.hiddenColumns[a] > 0 ? (d(), h("span", Hr, [
+                                !e.configFinal.hideRowToggle && o.generatedRows[a] && Object.keys(o.generatedRows[a]).length ? (d(), f("td", Vr, [
+                                  o.hiddenColumns[a] > 0 ? (d(), f("span", Hr, [
                                     e.$slots["toggle-icon"] ? R(e.$slots, "toggle-icon", {
                                       key: 0,
                                       row: o.rowsFinal[a],
                                       index: a,
                                       expanded: !!i.openRows[a]
-                                    }, void 0, !0) : i.openRows[a] ? (d(), h("span", $r, [
+                                    }, void 0, !0) : i.openRows[a] ? (d(), f("span", $r, [
                                       N(r, {
                                         "fixed-width": "",
                                         icon: e.configFinal.expandedRowIcon
                                       }, null, 8, ["icon"])
-                                    ])) : (d(), h("span", Dr, [
+                                    ])) : (d(), f("span", Dr, [
                                       N(r, {
                                         "fixed-width": "",
                                         icon: e.configFinal.collapsedRowIcon
@@ -6033,7 +6034,7 @@ function Bl(e, t, s, n, i, o) {
                                     ]))
                                   ])) : S("", !0)
                                 ])) : S("", !0),
-                                o.showHeadlines[b.cIndex] || e.configFinal.sorts[b.cIndex] ? (d(), h("td", {
+                                o.showHeadlines[b.cIndex] || e.configFinal.sorts[b.cIndex] ? (d(), f("td", {
                                   key: 1,
                                   class: k([
                                     e.configFinal.columnClasses[b.cIndex],
@@ -6042,19 +6043,19 @@ function Bl(e, t, s, n, i, o) {
                                   ]),
                                   onClick: X((y) => e.setSortColumn(b.cIndex), ["stop"])
                                 }, [
-                                  o.showHeadlines[b.cIndex] && e.$slots.headline ? (d(), h("strong", zr, [
+                                  o.showHeadlines[b.cIndex] && e.$slots.headline ? (d(), f("strong", zr, [
                                     R(e.$slots, "headline", {
                                       column: e.configFinal.columns[b.cIndex],
                                       index: Number(b.cIndex),
                                       headline: e.configFinal.headlines[b.cIndex]
                                     }, void 0, !0)
-                                  ])) : o.showHeadlines[b.cIndex] ? (d(), h("strong", {
+                                  ])) : o.showHeadlines[b.cIndex] ? (d(), f("strong", {
                                     key: 1,
                                     innerHTML: e.configFinal.headlines[b.cIndex]
-                                  }, null, 8, xr)) : (d(), h("span", Wr, t[28] || (t[28] = [
+                                  }, null, 8, xr)) : (d(), f("span", Wr, t[28] || (t[28] = [
                                     F("wbr", null, null, -1)
                                   ]))),
-                                  e.configFinal.sorts[b.cIndex] && (f || i.noHover) ? (d(), h("span", {
+                                  e.configFinal.sorts[b.cIndex] && (p || i.noHover) ? (d(), f("span", {
                                     key: 3,
                                     class: k(["sorting-icon cursor-pointer quintable--table-container--table--tbody--generated-row--generated-table--generated-row-cell--sorting-icon", {
                                       sorted: i.currentSortIndexes[b.cIndex]
@@ -6068,7 +6069,7 @@ function Bl(e, t, s, n, i, o) {
                                     }, void 0, !0) : i.currentSortIndexes[b.cIndex] ? (d(), E(r, {
                                       key: 2,
                                       icon: i.currentSortIndexes[b.cIndex].asc ? "arrow-up-short-wide" : "arrow-down-wide-short"
-                                    }, null, 8, ["icon"])) : (d(), h(C, { key: 1 }, [
+                                    }, null, 8, ["icon"])) : (d(), f(C, { key: 1 }, [
                                       N(r, {
                                         icon: "up-long",
                                         "width-auto": ""
@@ -6078,18 +6079,18 @@ function Bl(e, t, s, n, i, o) {
                                         "width-auto": ""
                                       })
                                     ], 64)),
-                                    i.currentSortIndexes[b.cIndex] ? (d(), h("span", {
+                                    i.currentSortIndexes[b.cIndex] ? (d(), f("span", {
                                       key: 3,
                                       class: "ms-1 text-muted",
                                       onClick: X((y) => e.removeSort(b.cIndex), ["stop", "prevent"])
                                     }, [
-                                      e.numberOfSorts > 1 ? (d(), h("span", Qr, _(i.currentSortIndexes[b.cIndex].order + 1), 1)) : (d(), h("small", Gr, [
+                                      e.numberOfSorts > 1 ? (d(), f("span", Qr, _(i.currentSortIndexes[b.cIndex].order + 1), 1)) : (d(), f("small", Gr, [
                                         N(r, { icon: "xmark" })
                                       ]))
                                     ], 8, Kr)) : S("", !0)
                                   ], 2)) : S("", !0)
                                 ], 10, Ir)) : S("", !0),
-                                J((d(), h("td", {
+                                J((d(), f("td", {
                                   colspan: !o.showHeadlines[b.cIndex] && !e.configFinal.sorts[b.cIndex] ? 2 : 1,
                                   class: k([
                                     e.configFinal.columnClasses[b.cIndex] + " " + o.cellClassesParsed[a][b.cIndex],
@@ -6105,53 +6106,53 @@ function Bl(e, t, s, n, i, o) {
                                     R(e.$slots, w.kind + "-cell-content", {
                                       cell: b.cell
                                     }, () => [
-                                      b.kind === "component" ? (d(), h("div", {
+                                      b.kind === "component" ? (d(), f("div", {
                                         key: 0,
                                         class: k(["cell-inner", b.innerClass])
                                       }, [
                                         (d(), E(Ee(b.value.name), H({ ref_for: !0 }, b.value.props, { onAction: e.handleComponentEvent }), null, 16, ["onAction"]))
-                                      ], 2)) : b.kind === "html" ? (d(), h("div", {
+                                      ], 2)) : b.kind === "html" ? (d(), f("div", {
                                         key: 1,
                                         class: k(["cell-inner", b.innerClass]),
                                         innerHTML: b.value
-                                      }, null, 10, Xr)) : b.kind === "text" && b.marks ? (d(), h("div", {
+                                      }, null, 10, Xr)) : b.kind === "text" && b.marks ? (d(), f("div", {
                                         key: 2,
                                         class: k(["cell-inner", b.innerClass])
                                       }, [
-                                        (d(!0), h(C, null, q(b.marks, (y, P) => (d(), h(C, { key: P }, [
-                                          y.mark ? (d(), h("mark", Zr, _(y.text), 1)) : (d(), h(C, { key: 1 }, [
+                                        (d(!0), f(C, null, q(b.marks, (y, P) => (d(), f(C, { key: P }, [
+                                          y.mark ? (d(), f("mark", Zr, _(y.text), 1)) : (d(), f(C, { key: 1 }, [
                                             ie(_(y.text), 1)
                                           ], 64))
                                         ], 64))), 128))
-                                      ], 2)) : b.kind === "text" ? (d(), h("div", {
+                                      ], 2)) : b.kind === "text" ? (d(), f("div", {
                                         key: 3,
                                         class: k(["cell-inner", b.innerClass])
                                       }, _(b.value), 3)) : S("", !0)
                                     ], !0)
-                                  ], !0) : b.kind === "component" ? (d(), h("div", {
+                                  ], !0) : b.kind === "component" ? (d(), f("div", {
                                     key: 1,
                                     class: k(["cell-inner", b.innerClass])
                                   }, [
                                     (d(), E(Ee(b.value.name), H({ ref_for: !0 }, b.value.props, { onAction: e.handleComponentEvent }), null, 16, ["onAction"]))
-                                  ], 2)) : b.kind === "html" ? (d(), h("div", {
+                                  ], 2)) : b.kind === "html" ? (d(), f("div", {
                                     key: 2,
                                     class: k(["cell-inner", b.innerClass]),
                                     innerHTML: b.value
-                                  }, null, 10, Yr)) : b.kind === "text" && b.marks ? (d(), h("div", {
+                                  }, null, 10, Yr)) : b.kind === "text" && b.marks ? (d(), f("div", {
                                     key: 3,
                                     class: k(["cell-inner", b.innerClass])
                                   }, [
-                                    (d(!0), h(C, null, q(b.marks, (y, P) => (d(), h(C, { key: P }, [
-                                      y.mark ? (d(), h("mark", el, _(y.text), 1)) : (d(), h(C, { key: 1 }, [
+                                    (d(!0), f(C, null, q(b.marks, (y, P) => (d(), f(C, { key: P }, [
+                                      y.mark ? (d(), f("mark", el, _(y.text), 1)) : (d(), f(C, { key: 1 }, [
                                         ie(_(y.text), 1)
                                       ], 64))
                                     ], 64))), 128))
-                                  ], 2)) : b.kind === "text" ? (d(), h("div", {
+                                  ], 2)) : b.kind === "text" ? (d(), f("div", {
                                     key: 4,
                                     class: k(["cell-inner", b.innerClass])
                                   }, _(b.value), 3)) : S("", !0)
                                 ], 10, Jr)), [
-                                  [g, b.tooltip]
+                                  [h, b.tooltip]
                                 ])
                               ], 10, Br)) : S("", !0)
                             ], 64))), 128))
@@ -6165,7 +6166,7 @@ function Bl(e, t, s, n, i, o) {
               ], 42, jr)) : S("", !0)
             ], 64)) : S("", !0)
           ], 64))), 128)),
-          e.configFinal.virtualScroll ? (d(), h("tr", tl, [
+          e.configFinal.virtualScroll ? (d(), f("tr", tl, [
             F("td", {
               colspan: o.columnCount + (e.$slots["row-prepend"] ? 1 : 0) + (e.$slots["row-append"] ? 1 : 0),
               class: "quintable--virtual-spacer-cell",
@@ -6174,15 +6175,15 @@ function Bl(e, t, s, n, i, o) {
           ])) : S("", !0)
         ], 32)
       ], 6)),
-      i.ajaxError && !e.ajaxLoading && e.$slots.error ? (d(), h("div", nl, [
+      i.ajaxError && !e.ajaxLoading && e.$slots.error ? (d(), f("div", nl, [
         R(e.$slots, "error", {
           error: i.ajaxError,
           reload: e._reloadPage
         }, void 0, !0)
-      ])) : e.noRows && !e.ajaxLoading ? (d(), h(C, { key: 2 }, [
-        e.$slots.empty && e._hasNoRowsAtAll ? (d(), h("div", il, [
+      ])) : e.noRows && !e.ajaxLoading ? (d(), f(C, { key: 2 }, [
+        e.$slots.empty && e._hasNoRowsAtAll ? (d(), f("div", il, [
           R(e.$slots, "empty", {}, void 0, !0)
-        ])) : (d(), h("div", ol, [
+        ])) : (d(), f("div", ol, [
           R(e.$slots, "no-results", {}, () => [
             F("div", rl, [
               F("em", {
@@ -6194,58 +6195,58 @@ function Bl(e, t, s, n, i, o) {
         ]))
       ], 64)) : S("", !0)
     ], 6),
-    e.ajaxLoading ? (d(), h("div", al, [
+    e.ajaxLoading ? (d(), f("div", al, [
       R(e.$slots, "loading", { hiddenBreakpoints: i.hiddenBreakpoints }, () => [
-        e.configFinal.skeletonLoading ? (d(), h("div", cl, [
+        e.configFinal.skeletonLoading ? (d(), f("div", cl, [
           F("div", ul, [
             F("div", dl, [
-              o.skeleton.toggle ? (d(), h("div", hl)) : S("", !0),
-              e.configFinal.select && e.configFinal.selectPosition === "pre" ? (d(), h("div", fl)) : S("", !0),
-              e.$slots["row-prepend"] ? (d(), h("div", pl)) : S("", !0),
-              (d(!0), h(C, null, q(e.configFinal.headlines, (a, p) => (d(), h(C, null, [
-                o.skeleton.columns[p] ? (d(), h("div", {
-                  key: "skeleton-headline-" + p,
-                  class: k(["quintable--skeleton--cell", o.headerClass[p]])
+              o.skeleton.toggle ? (d(), f("div", hl)) : S("", !0),
+              e.configFinal.select && e.configFinal.selectPosition === "pre" ? (d(), f("div", fl)) : S("", !0),
+              e.$slots["row-prepend"] ? (d(), f("div", pl)) : S("", !0),
+              (d(!0), f(C, null, q(e.configFinal.headlines, (a, g) => (d(), f(C, null, [
+                o.skeleton.columns[g] ? (d(), f("div", {
+                  key: "skeleton-headline-" + g,
+                  class: k(["quintable--skeleton--cell", o.headerClass[g]])
                 }, [
-                  o.showHeadlines[p] && e.$slots.headline ? (d(), h("span", gl, [
+                  o.showHeadlines[g] && e.$slots.headline ? (d(), f("span", gl, [
                     R(e.$slots, "headline", {
-                      column: e.configFinal.columns[p],
-                      index: p,
+                      column: e.configFinal.columns[g],
+                      index: g,
                       headline: a
                     }, void 0, !0)
-                  ])) : (d(), h("span", {
+                  ])) : (d(), f("span", {
                     key: 1,
                     class: "quintable--skeleton--headline",
-                    innerHTML: o.showHeadlines[p] ? a : ""
+                    innerHTML: o.showHeadlines[g] ? a : ""
                   }, null, 8, ml)),
-                  e.configFinal.sorts[p] ? (d(), h("span", bl)) : S("", !0)
+                  e.configFinal.sorts[g] ? (d(), f("span", bl)) : S("", !0)
                 ], 2)) : S("", !0)
               ], 64))), 256)),
-              e.$slots["row-append"] ? (d(), h("div", wl)) : S("", !0),
-              e.configFinal.select && e.configFinal.selectPosition === "post" ? (d(), h("div", yl)) : S("", !0)
+              e.$slots["row-append"] ? (d(), f("div", wl)) : S("", !0),
+              e.configFinal.select && e.configFinal.selectPosition === "post" ? (d(), f("div", yl)) : S("", !0)
             ])
           ]),
           F("div", Sl, [
-            (d(!0), h(C, null, q(o.skeleton.rows, (a) => (d(), h("div", {
+            (d(!0), f(C, null, q(o.skeleton.rows, (a) => (d(), f("div", {
               key: "skeleton-row-" + a,
               class: "quintable--skeleton--row quintable--table-container--table--tbody--row"
             }, [
-              o.skeleton.toggle ? (d(), h("div", kl)) : S("", !0),
-              e.configFinal.select && e.configFinal.selectPosition === "pre" ? (d(), h("div", Fl)) : S("", !0),
-              e.$slots["row-prepend"] ? (d(), h("div", Rl)) : S("", !0),
-              (d(!0), h(C, null, q(e.configFinal.headlines, (p, f) => (d(), h(C, null, [
-                o.skeleton.columns[f] ? (d(), h("div", {
-                  key: "skeleton-cell-" + f,
-                  class: k(["quintable--skeleton--cell quintable--table-container--table--tbody--row--cell", e.configFinal.columnClasses[f]])
+              o.skeleton.toggle ? (d(), f("div", kl)) : S("", !0),
+              e.configFinal.select && e.configFinal.selectPosition === "pre" ? (d(), f("div", Fl)) : S("", !0),
+              e.$slots["row-prepend"] ? (d(), f("div", Rl)) : S("", !0),
+              (d(!0), f(C, null, q(e.configFinal.headlines, (g, p) => (d(), f(C, null, [
+                o.skeleton.columns[p] ? (d(), f("div", {
+                  key: "skeleton-cell-" + p,
+                  class: k(["quintable--skeleton--cell quintable--table-container--table--tbody--row--cell", e.configFinal.columnClasses[p]])
                 }, t[30] || (t[30] = [
                   F("span", { class: "quintable--skeleton--bar" }, null, -1)
                 ]), 2)) : S("", !0)
               ], 64))), 256)),
-              e.$slots["row-append"] ? (d(), h("div", vl)) : S("", !0),
-              e.configFinal.select && e.configFinal.selectPosition === "post" ? (d(), h("div", Cl)) : S("", !0)
+              e.$slots["row-append"] ? (d(), f("div", vl)) : S("", !0),
+              e.configFinal.select && e.configFinal.selectPosition === "post" ? (d(), f("div", Cl)) : S("", !0)
             ]))), 128))
           ])
-        ], 512)) : (d(), h("div", {
+        ], 512)) : (d(), f("div", {
           key: 1,
           class: "loader-wrapper quintable--loading--loader-wrapper",
           style: $("height:" + i.loaderHeight + "px;")
@@ -6263,7 +6264,7 @@ function Bl(e, t, s, n, i, o) {
     F("div", Ol, [
       F("div", _l, [
         F("div", El, [
-          e.configFinal.multiSortSelect || e.configFinal.pageSortSelect ? (d(), h("div", {
+          e.configFinal.multiSortSelect || e.configFinal.pageSortSelect ? (d(), f("div", {
             key: 0,
             class: k(
               `pb-lg-0 pb-3 float-start quintable--table-footer-container--sort-container--sort-select flex-inline ${e.configFinal.pageSort ? "me-3" : ""}`.trim()
@@ -6275,7 +6276,7 @@ function Bl(e, t, s, n, i, o) {
               pageSort: e.pageSort,
               setMultiSort: (a) => o.multiSort = a,
               setPageSort: (a) => e.pageSort = a
-            }, void 0, !0) : (d(), h(C, { key: 1 }, [
+            }, void 0, !0) : (d(), f(C, { key: 1 }, [
               e.configFinal.multiSortSelect ? (d(), E(l, {
                 key: 0,
                 modelValue: o.multiSort,
@@ -6304,15 +6305,15 @@ function Bl(e, t, s, n, i, o) {
           ], 2)) : S("", !0)
         ]),
         F("div", Al, [
-          e.configFinal && e.configFinal.pagination ? (d(), h("div", Tl, [
-            e.configFinal.rowsSelect ? (d(), h("div", ql, [
+          e.configFinal && e.configFinal.pagination ? (d(), f("div", Tl, [
+            e.configFinal.rowsSelect ? (d(), f("div", ql, [
               e.$slots["rows-per-page"] ? R(e.$slots, "rows-per-page", {
                 key: 0,
                 value: e.currentRowsPerPageProperty,
                 options: e.paginationOptionsFilled,
                 setRowsPerPage: (a) => e.currentRowsPerPageProperty = a,
                 placeholder: e.configFinal.rowsPlaceholder
-              }, void 0, !0) : (d(), h(C, { key: 1 }, [
+              }, void 0, !0) : (d(), f(C, { key: 1 }, [
                 F("span", {
                   class: "d-inline-block align-middle me-2 quintable--table-footer-container--pagination-wrapper--pagination-container--rows-select--placeholder",
                   innerHTML: e.configFinal.rowsPlaceholder
@@ -6331,7 +6332,7 @@ function Bl(e, t, s, n, i, o) {
               page: i.currentPage,
               pages: e.pages,
               setPage: e.gotoPage
-            }, void 0, !0) : e.configFinal && e.configFinal.pagination && e.pages > 1 ? (d(), h("nav", {
+            }, void 0, !0) : e.configFinal && e.configFinal.pagination && e.pages > 1 ? (d(), f("nav", {
               key: 2,
               "aria-label": e.configFinal.accessible ? e.configFinal.paginationLabel : null,
               class: k(["d-inline-block align-middle mb-2 quintable--table-footer-container--pagination-wrapper--pagination-container--nav", { "me-3": e.numberOfVisibleRows, disabled: e.ajaxLoading }])
@@ -6340,7 +6341,7 @@ function Bl(e, t, s, n, i, o) {
                 class: "pagination mb-0 quintable--table-footer-container--pagination-wrapper--pagination-container--nav--pagination",
                 onKeydown: t[25] || (t[25] = (...a) => e._onPaginationKeydown && e._onPaginationKeydown(...a))
               }, [
-                e.pages > e.pageRange ? (d(), h("li", {
+                e.pages > e.pageRange ? (d(), f("li", {
                   key: 0,
                   class: k(["page-item", { disabled: i.currentPage <= 1 }]),
                   onClick: t[19] || (t[19] = (a) => e.gotoPage("first"))
@@ -6375,17 +6376,17 @@ function Bl(e, t, s, n, i, o) {
                     }))
                   ], 16)
                 ], 2),
-                e.pageRange < e.pages && e.visiblePages[0] > 1 ? (d(), h("li", {
+                e.pageRange < e.pages && e.visiblePages[0] > 1 ? (d(), f("li", {
                   key: 1,
                   class: "page-item",
                   onClick: t[21] || (t[21] = (a) => e.updatePageOffset(-1))
                 }, [
                   F("span", H({ class: "page-link" }, e.configFinal.accessible ? e._pageLinkA11y() : null), " ... ", 16)
                 ])) : S("", !0),
-                (d(!0), h(C, null, q(e.visiblePages, (a) => (d(), h("li", {
+                (d(!0), f(C, null, q(e.visiblePages, (a) => (d(), f("li", {
                   key: "pagination-item-" + a,
                   class: k(["page-item", { active: a === i.currentPage }]),
-                  onClick: (p) => e.gotoPage(a)
+                  onClick: (g) => e.gotoPage(a)
                 }, [
                   F("span", H(
                     {
@@ -6395,7 +6396,7 @@ function Bl(e, t, s, n, i, o) {
                     e.configFinal.accessible ? e._pageLinkA11y(null, a === i.currentPage) : null
                   ), _(a), 17)
                 ], 10, Nl))), 128)),
-                e.pageRange < e.pages && e.visiblePages[e.visiblePages.length - 1] < e.pages ? (d(), h("li", {
+                e.pageRange < e.pages && e.visiblePages[e.visiblePages.length - 1] < e.pages ? (d(), f("li", {
                   key: 2,
                   class: "page-item",
                   onClick: t[22] || (t[22] = (a) => e.updatePageOffset(1))
@@ -6419,7 +6420,7 @@ function Bl(e, t, s, n, i, o) {
                     }))
                   ], 16)
                 ], 2),
-                e.pages > e.pageRange ? (d(), h("li", {
+                e.pages > e.pageRange ? (d(), f("li", {
                   key: 3,
                   class: k(["page-item", { disabled: e.pages === i.currentPage }]),
                   onClick: t[24] || (t[24] = (a) => e.gotoPage("last"))
@@ -6439,13 +6440,13 @@ function Bl(e, t, s, n, i, o) {
                 ], 2)) : S("", !0)
               ], 32)
             ], 10, jl)) : S("", !0),
-            e.numberOfVisibleRows ? (d(), h("span", Ml, [
+            e.numberOfVisibleRows ? (d(), f("span", Ml, [
               e.$slots["rows-info"] ? R(e.$slots, "rows-info", {
                 key: 0,
                 first: e.firstVisibleRow,
                 last: e.lastVisibleRow,
                 total: e.numberOfVisibleRows
-              }, void 0, !0) : (d(), h(C, { key: 1 }, [
+              }, void 0, !0) : (d(), f(C, { key: 1 }, [
                 ie(_(e.firstVisibleRow) + "-" + _(e.lastVisibleRow) + " " + _(e.configFinal.numberOfVisibleRowsFillerWord) + " " + _(e.numberOfVisibleRows), 1)
               ], 64))
             ])) : S("", !0)
@@ -6458,7 +6459,7 @@ function Bl(e, t, s, n, i, o) {
     ])
   ], 4);
 }
-const Vl = /* @__PURE__ */ ht(Do, [["render", Bl], ["__scopeId", "data-v-8fd20409"]]), fa = (e, t = {}) => {
+const Vl = /* @__PURE__ */ ht(Do, [["render", Bl], ["__scopeId", "data-v-de13d2b5"]]), fa = (e, t = {}) => {
   e.component("VueQuintable", Vl), mn(e), Cn(e), gn(e), t.defaults && e.provide("vueQuintableDefaults", t.defaults), t.axios && (e.config.globalProperties.$globalVueQuintableaxios = t.axios);
 };
 export {
