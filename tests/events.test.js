@@ -470,11 +470,12 @@ describe("clicks in a table nested in a row's cell", () => {
   // The parent's main row holds the nested table in its first cell. The nested table keeps its own details closed,
   // so the click lands on its row cell or on what its cell holds.
   const calls = { parent: 0, nested: 0 };
-  const mountParent = async ({ wrap = (x) => x, cell } = {}) => {
+  const mountParent = async ({ wrap = (x) => x, cell, nestedClass } = {}) => {
     calls.parent = 0;
     calls.nested = 0;
     // One props object for every render of the cell: a new config would reset the nested table's open row.
     const nestedProps = {
+      class: nestedClass,
       config: {
         columns: [{ headline: "X" }, { headline: "Y", breakpoint: "all" }],
         expandedAll: true,
@@ -529,25 +530,30 @@ describe("clicks in a table nested in a row's cell", () => {
     });
   }
 
-  for (const [name, inner] of [
+  for (const [name, inner, sel] of [
     [
       "a prevent-toggle element",
       () => h("span", { class: "prevent-toggle" }, "p"),
+      "span.prevent-toggle",
     ],
-    ["a link", () => h("a", { href: "#" }, "l")],
+    ["a link", () => h("a", { href: "#" }, "l"), "a"],
   ]) {
-    it(`${name} in the nested row's own cell stops that row's fold`, async () => {
+    it(`${name} in the nested row's own cell stops that row's fold, and the parent's as well`, async () => {
       const { w, roots } = await mountParent({ cell: inner });
-      await roots[1]
-        .find(
-          "tr.vue-quintable-row td.vue-quintable-cell span, tr.vue-quintable-row td.vue-quintable-cell a",
-        )
-        .trigger("click");
-      expect(
-        roots[1].find("tr.vue-quintable-row").classes("row-expanded"),
-      ).toBe(true);
-      expect(calls.nested).toBe(0);
+      // The cell's own element, not the nested table's heading: that one sits in the parent's cell as well.
+      await cellOf(roots[1]).find(sel).trigger("click");
+      expect(roots.map(open)).toEqual([true, true]);
+      expect(calls).toEqual({ parent: 0, nested: 0 });
       w.unmount();
     });
   }
+
+  it("prevent-toggle on a table's own root does not stop its rows' fold, only the parent's", async () => {
+    const { w, roots } = await mountParent({ nestedClass: "prevent-toggle" });
+    expect(roots[1].classes("prevent-toggle")).toBe(true);
+    await cellOf(roots[1]).trigger("click");
+    expect(roots.map(open)).toEqual([true, false]);
+    expect(calls).toEqual({ parent: 0, nested: 1 });
+    w.unmount();
+  });
 });

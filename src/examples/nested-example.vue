@@ -6,11 +6,7 @@
     <vue-quintable :config="config" :rows="rows">
       <template #generated-cell-content="{ cell }">
         <div v-if="cell.type === 'nested'">
-          <vue-quintable
-            class="ms-4"
-            :rows="rowsNested"
-            :config="configNested"
-          >
+          <vue-quintable class="ms-4" :rows="rowsNested" :config="configNested">
             <template #cell-complete="{ cell: innerCell }">
               <strong v-if="innerCell.type === 'strong'">{{
                 innerCell.value
