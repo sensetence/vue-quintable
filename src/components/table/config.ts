@@ -28,6 +28,7 @@ const BOOLEANS = [
   "autoFit",
   "cellTitles",
   "skeletonLoading",
+  "keepRowsWhileLoading",
   "ignoreControlClicks",
   "alwaysShowSortIcons",
   "reuseRows",

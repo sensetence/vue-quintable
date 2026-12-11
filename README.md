@@ -258,6 +258,7 @@ What an option needs, and what it does not work with, is listed in [Option combi
 | `ajaxUrl`                       | String                        | `false`            | Load rows from the server for search, filter, sort and pagination, see [AJAX](#ajax--server-side-data). |
 | `requestMethod`                 | `"GET"` \| `"POST"`           | `"GET"`            | HTTP method of AJAX requests. |
 | `ajaxRequestDelay`              | Number                        | `250`              | Debounce for AJAX search requests in milliseconds. |
+| `keepRowsWhileLoading`          | Boolean                       | `false`            | A reload keeps the rows it shows until the server answers, then swaps them at once: no loading slot or skeleton in between, and the root carries `quintable--refreshing` meanwhile. The first load, a table without rows and a failed reload (the `error` slot) look as without it. Only for tables with `ajaxUrl`. |
 | `reloadOn`                      | Function                      | –                  | `(reload) => unsubscribe`: called once on mount with a function that re-fetches the current page; call it on your own signal (e.g. a router visit). The returned function is called on unmount. Only for tables with `ajaxUrl`. |
 | `ajaxHeaders`                   | Object \| Function            | –                  | Headers of every AJAX request, e.g. `{ Authorization: "Bearer …" }`, added to `Content-Type: application/json` (and able to replace it). A function is called before each request with its parameters and returns the headers, or a promise of them. See [Headers](#headers). |
 | **Accessibility**               |                               |                    |             |
@@ -423,6 +424,7 @@ const rows = [
 | `ajaxUrl` | – | The `rows` prop (ignored), `selectAllRows`, `useFuzzySearch`, `searchDebounce`, `defaultSelected` | `requestMethod`, `ajaxRequestDelay`, `reloadOn`, `skeletonLoading` |
 | `requestMethod`, `ajaxRequestDelay` | `ajaxUrl` | – | – |
 | `reloadOn` | `ajaxUrl` | – | – |
+| `keepRowsWhileLoading` | `ajaxUrl` | – | `skeletonLoading` (first load), `reuseRows` |
 | `ajaxHeaders` | `ajaxUrl` | Headers other than the CORS-safe ones need the server's `Access-Control-Allow-Headers` when it runs on another origin. | The plugin's `defaults` (headers for every table), the `axios` prop (interceptors for more) |
 | **State** | | | |
 | `storeState` | The `identifier` prop and local storage (otherwise switched off with a warning) | `urlState` wins where both hold a value. | `columnPicker`, `resizableColumns`, `columnFilters` (stored too) |

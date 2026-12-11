@@ -102,6 +102,7 @@ export interface QuintableConfig {
   autoFit?: boolean;
   cellTitles?: boolean;
   skeletonLoading?: boolean;
+  keepRowsWhileLoading?: boolean;
   ignoreControlClicks?: boolean;
   reuseRows?: boolean;
   stickyHeader?: boolean;

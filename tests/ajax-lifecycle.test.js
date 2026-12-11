@@ -657,3 +657,89 @@ describe("Store state (localStorage)", () => {
     w.unmount();
   });
 });
+
+describe("keepRowsWhileLoading", () => {
+  const columns = [{ headline: "A" }, { headline: "B" }];
+  const answer = (text, all = 1) => ({
+    data: { rows: all ? [[{ text }, { text: 1 }]] : [], all },
+  });
+  // The first answer comes at once; each later one waits until the test settles it.
+  function mountTable(keepRowsWhileLoading) {
+    const later = [];
+    const request = vi
+      .fn()
+      .mockResolvedValueOnce(answer("Old"))
+      .mockImplementation(
+        () => new Promise((resolve, reject) => later.push({ resolve, reject })),
+      );
+    const axios = {
+      request,
+      CancelToken: { source: () => ({ token: "tok", cancel: vi.fn() }) },
+      isCancel: vi.fn().mockReturnValue(false),
+    };
+    const w = createTable({
+      config: { columns, ajaxUrl: "http://test.local/api", keepRowsWhileLoading },
+      rows: [],
+      props: { axios },
+    });
+    return { w, later };
+  }
+  const settle = async () => {
+    await nextTick();
+    await nextTick();
+  };
+  const shown = (w) => w.findAll("tbody td").map((td) => td.text());
+
+  it("keeps the rows shown until the answer replaces them, without the loading slot", async () => {
+    const { w, later } = mountTable(true);
+    await settle();
+    expect(shown(w)).toContain("Old");
+
+    await w.setProps({ updated: new Date() });
+    expect(shown(w)).toContain("Old");
+    expect(w.find(".quintable--loading").exists()).toBe(false);
+    expect(w.classes()).toContain("quintable--refreshing");
+
+    later[0].resolve(answer("New"));
+    await settle();
+    expect(shown(w)).toContain("New");
+    expect(shown(w)).not.toContain("Old");
+    expect(w.classes()).not.toContain("quintable--refreshing");
+    expect(w.emitted("ajax:rows")[1][0].old).toEqual([[{ text: "Old" }, { text: 1 }]]);
+    w.unmount();
+  });
+
+  it("clears the rows for the loading slot without it", async () => {
+    const { w } = mountTable(false);
+    await settle();
+    expect(shown(w)).toContain("Old");
+
+    await w.setProps({ updated: new Date() });
+    expect(shown(w)).toEqual([]);
+    expect(w.find(".quintable--loading").exists()).toBe(true);
+    expect(w.classes()).not.toContain("quintable--refreshing");
+    w.unmount();
+  });
+
+  it("drops the kept rows when the answer has none, or when the reload fails", async () => {
+    const { w, later } = mountTable(true);
+    await settle();
+
+    await w.setProps({ updated: new Date() });
+    later[0].resolve(answer(null, 0));
+    await settle();
+    expect(shown(w)).toEqual([]);
+    expect(w.vm.ajaxRows).toEqual([]);
+
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    w.vm.ajaxRows = answer("Again").data.rows;
+    await w.setProps({ updated: new Date() });
+    later[1].reject(new Error("Network error"));
+    await settle();
+    expect(w.vm.ajaxRows).toEqual([]);
+    expect(w.vm.ajaxError).toBeTruthy();
+    expect(w.classes()).not.toContain("quintable--refreshing");
+    spy.mockRestore();
+    w.unmount();
+  });
+});

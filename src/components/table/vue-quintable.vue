@@ -2,6 +2,7 @@
 <template>
   <div
     class="table-wrapper quintable"
+    :class="{ 'quintable--refreshing': refreshing }"
     :style="
       typeof currentRowsPerPage === 'number'
         ? { '--quintable-page-size': currentRowsPerPage }
@@ -1783,6 +1784,8 @@ export default {
       currentPage: 1,
       paginationOptions: [...PAGINATION_OPTIONS],
       fetching: false,
+      // keepRowsWhileLoading: a reload runs while the rows shown stay (see loadViaAjax).
+      refreshing: false,
       ajaxRows: [],
       ajaxPages: 0,
       ajaxAll: 0,

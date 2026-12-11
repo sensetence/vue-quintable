@@ -72,9 +72,14 @@ export default {
         this.cancelSource.cancel("Operation canceled by the user.");
       }
 
-      this.clearLists(clearSelected);
-
-      this.ajaxRows = [];
+      // keepRowsWhileLoading: rows already shown stay until the answer replaces them, without the loading slot.
+      const keep =
+        !!this.configFinal.keepRowsWhileLoading && this.ajaxRows.length > 0;
+      if (!keep) {
+        this.clearLists(clearSelected);
+        this.ajaxRows = [];
+      }
+      this.refreshing = keep;
 
       if (clearSortAndPage) {
         this.currentPage = 1;
@@ -83,7 +88,7 @@ export default {
 
       this.loaderHeight = this._wrapperHeight();
 
-      this.fetching = true;
+      this.fetching = !keep;
       this.ajaxError = null;
 
       const params = {
@@ -178,18 +183,29 @@ export default {
             "ajax:rows",
           );
 
+          if (keep) {
+            this.clearLists(clearSelected);
+            this.ajaxRows = [];
+          }
           if (response.data.all) {
             this.ajaxRows = response.data.rows;
             this.initLists();
           }
 
           this.fetching = false;
+          this.refreshing = false;
         })
         .catch((error) => {
           if (this.axiosFinal.isCancel(error)) {
             console.log("Request canceled", error.message);
           } else {
             this.fetching = false;
+            this.refreshing = false;
+            // keepRowsWhileLoading: a failed reload shows its error alone, as without the option.
+            if (keep) {
+              this.clearLists(clearSelected);
+              this.ajaxRows = [];
+            }
             this.ajaxError = error;
             console.error(error);
             this.$emit("ajax:error", error, "ajax:error");
