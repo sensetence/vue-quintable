@@ -2893,7 +2893,7 @@ const ko = {
         const s = this.currentSortIndexes[t];
         s.order > this.currentSortIndexes[e].order && s.order--, this.currentSortIndexes[t] = s;
       }
-      if (delete this.currentSortIndexes[e], this.numberOfSorts !== 0) {
+      if (delete this.currentSortIndexes[e], this._sortChanged(), this.numberOfSorts !== 0) {
         this.sort();
         return;
       }
@@ -2922,10 +2922,15 @@ const ko = {
         index: s,
         asc: this.configFinal.sorts[s] === !0 || this.configFinal.sorts[s] === "ASC",
         order: this.numberOfSorts
-      }), typeof t != "undefined" && (i.asc = t), this.currentSortIndexes[s] = i, this.configFinal.storeState && localStorage.setItem(
-        `vue-quintable-${this.identifier}-sort-indexes`,
-        JSON.stringify(this.currentSortIndexes)
-      ), this.$emit("update:sort", this.currentSortIndexes, "update:sort"), this.sort();
+      }), typeof t != "undefined" && (i.asc = t), this.currentSortIndexes[s] = i, this._sortChanged(), this.sort();
+    },
+    // Stores and announces the sort after a column was added, turned or taken off; no sort left clears the store.
+    _sortChanged() {
+      if (this.configFinal.storeState) {
+        const e = `vue-quintable-${this.identifier}-sort-indexes`;
+        this.numberOfSorts ? localStorage.setItem(e, JSON.stringify(this.currentSortIndexes)) : localStorage.removeItem(e);
+      }
+      this.$emit("update:sort", this.currentSortIndexes, "update:sort");
     },
     // sort-icon slot: "asc", "desc" or null for an unsorted column.
     _sortDirection(e) {
