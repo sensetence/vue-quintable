@@ -110,6 +110,63 @@ describe("restored sort", () => {
   });
 });
 
+// The ✕ (or the order badge with multiSort) in a sorted heading takes the sort off; the stored sort follows it.
+describe("removed sort", () => {
+  const columns = [
+    { headline: "A", sort: true },
+    { headline: "B", sort: true },
+  ];
+  const mountStored = (id, extra = {}) =>
+    createTable({
+      mountFn: "mount",
+      config: { columns, storeState: true, ...extra },
+      rows: generateRows(3),
+      props: { identifier: id },
+    });
+  const takeOff = (w, column) =>
+    w
+      .findAll("th")
+      [column].find(".sorting-icon.sorted span.ms-1")
+      .trigger("click");
+
+  it("does not come back on the next visit once the last sort is taken off", async () => {
+    const w = mountStored("r1");
+    await settle();
+    w.vm.setSortColumn(0);
+    await settle();
+    expect(stored("r1", "sort-indexes")).not.toBeNull();
+    await takeOff(w, 0);
+    expect(w.vm.currentSortIndexes).toEqual({});
+    expect(stored("r1", "sort-indexes")).toBeNull();
+    expect(w.emitted("update:sort").at(-1)[0]).toEqual({});
+    w.unmount();
+
+    const again = mountStored("r1");
+    await settle();
+    expect(again.vm.currentSortIndexes).toEqual({});
+    again.unmount();
+  });
+
+  it("keeps the other sort, now first, when one of two is taken off", async () => {
+    const w = mountStored("r2", { multiSort: true });
+    await settle();
+    w.vm.setSortColumn(0);
+    w.vm.setSortColumn(1, false);
+    await settle();
+    await takeOff(w, 0);
+    const kept = JSON.parse(stored("r2", "sort-indexes"));
+    expect(Object.keys(kept)).toEqual(["1"]);
+    expect(kept[1]).toMatchObject({ headline: "B", asc: false, order: 0 });
+    expect(Object.keys(w.emitted("update:sort").at(-1)[0])).toEqual(["1"]);
+    w.unmount();
+
+    const again = mountStored("r2", { multiSort: true });
+    await settle();
+    expect(Object.keys(again.vm.currentSortIndexes)).toEqual(["1"]);
+    again.unmount();
+  });
+});
+
 describe("restored page", () => {
   const config = {
     columns: [{ headline: "A" }, { headline: "B" }],

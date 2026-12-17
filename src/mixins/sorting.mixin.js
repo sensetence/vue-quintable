@@ -72,6 +72,7 @@ export default {
         this.currentSortIndexes[i] = item;
       }
       delete this.currentSortIndexes[index];
+      this._sortChanged();
 
       if (this.numberOfSorts !== 0) {
         this.sort();
@@ -140,17 +141,23 @@ export default {
       }
 
       this.currentSortIndexes[i] = item;
+      this._sortChanged();
 
+      this.sort();
+    },
+
+    // Stores and announces the sort after a column was added, turned or taken off; no sort left clears the store.
+    _sortChanged() {
       if (this.configFinal.storeState) {
-        localStorage.setItem(
-          `vue-quintable-${this.identifier}-sort-indexes`,
-          JSON.stringify(this.currentSortIndexes),
-        );
+        const key = `vue-quintable-${this.identifier}-sort-indexes`;
+        if (this.numberOfSorts) {
+          localStorage.setItem(key, JSON.stringify(this.currentSortIndexes));
+        } else {
+          localStorage.removeItem(key);
+        }
       }
 
       this.$emit("update:sort", this.currentSortIndexes, "update:sort");
-
-      this.sort();
     },
 
     // sort-icon slot: "asc", "desc" or null for an unsorted column.
